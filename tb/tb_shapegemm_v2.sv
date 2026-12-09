@@ -1,6 +1,6 @@
 `timescale 1ns/1ps
 module tb_shapegemm_v2 #(
-    parameter integer WORKSPACE_TILES = 2
+    parameter integer WORKSPACE_TILES = 64
 );
     logic clk=0, rst=1;
     always #5 clk=~clk;
