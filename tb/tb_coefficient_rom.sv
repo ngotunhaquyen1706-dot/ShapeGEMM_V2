@@ -9,7 +9,7 @@ module tb_coefficient_rom;
     logic [14:0] lambda_q14;
     logic signed [23:0] delta_q12;
     int address;
-    coefficient_rom #(.INIT_FILE("ShapeGEMM_V2/sim/coefficients_test.mem")) dut (.*);
+    coefficient_rom #(.INIT_FILE("coefficients_test.mem")) dut (.*);
     initial begin
         for (int p=0; p<4; p++)
             for (int l=0; l<32; l++)
