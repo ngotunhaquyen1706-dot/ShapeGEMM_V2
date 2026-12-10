@@ -1,0 +1,70 @@
+{
+  "run_id": null,
+  "status": "blocked",
+  "gates": {
+    "environment_and_hook": "pending",
+    "smoke_correctness": "blocked",
+    "seal": "blocked"
+  },
+  "contexts": [
+    512,
+    1024,
+    2048
+  ],
+  "seed": 42,
+  "threads": null,
+  "affinity": null,
+  "governor": null,
+  "cpu_frequency": null,
+  "temperature": null,
+  "background_processes": null,
+  "model": {
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+  },
+  "llama_base_commit": null,
+  "integration_commit": null,
+  "integration_diff": "SETUP/llama-integration.diff",
+  "board_build_flags": null,
+  "runtime_commands": null,
+  "environment": null,
+  "model_geometry": {
+    "layers": 24,
+    "query_heads": 14,
+    "kv_heads": 2,
+    "head_dim": 64,
+    "block_size": 32
+  },
+  "n_ctx": 2560,
+  "batch": "full prefix",
+  "ubatch": "full prefix",
+  "bitstream_sha256": null,
+  "xsa_sha256": "302afd5af60e10546bcfdaa4ceba7fef43da0855b491f061b6b0b315a9e14a5c",
+  "overlay_sha256": null,
+  "coefficient_upload_sha256": null,
+  "dma_allocator": {
+    "implementation": "Linux coherent DMA API through shapegemm-poll",
+    "status": "source_only",
+    "dma_mask_bits": 31,
+    "buffer_bytes_per_channel": 9437184,
+    "interrupts": false
+  },
+  "tokenizer": null,
+  "evaluators": null,
+  "eos_ids": null,
+  "pl_requested_mhz": 100,
+  "pl_operating_mhz": null,
+  "power": {
+    "status": "NA",
+    "reason": "board power source unavailable"
+  },
+  "timing_status": "Timing constraint warnings unresolved; functional bring-up only until timing sign-off is validated.",
+  "modes": {
+    "H0": "native CPU, Flash Attention auto",
+    "H1": "Aggressive FPGA prefill, CPU dense decode, implementation pending"
+  },
+  "hwh_sha256": "833e1a275d33f244623a2ec1d731b2c36651bf00ff58e0447f3eecff9738a63e",
+  "embedded_bitstream_sha256": "f6866ecd29184d6d36d86e0dabd329d1b7af4718844eb091bb886db675ce3858",
+  "pl_hwh_hz": 99999001,
+  "hardware_contract": "SETUP/hwh_verified.json"
+}

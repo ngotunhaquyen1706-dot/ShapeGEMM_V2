@@ -1,0 +1,39 @@
+{
+  "contexts": [
+    {
+      "n": 512,
+      "diagnostic_fixtures": 12,
+      "head_records": 4032,
+      "causal_tiles": 548352,
+      "required_p5_scores": 524160,
+      "query_rows": 2064384,
+      "quality_cases": 62,
+      "timing_repeats": 40
+    },
+    {
+      "n": 1024,
+      "diagnostic_fixtures": 12,
+      "head_records": 4032,
+      "causal_tiles": 2128896,
+      "required_p5_scores": 2104704,
+      "query_rows": 4128768,
+      "quality_cases": 62,
+      "timing_repeats": 40
+    },
+    {
+      "n": 2048,
+      "diagnostic_fixtures": 12,
+      "head_records": 4032,
+      "causal_tiles": 8386560,
+      "required_p5_scores": 8362368,
+      "query_rows": 8257536,
+      "quality_cases": 62,
+      "timing_repeats": 40
+    }
+  ],
+  "diagnostic_fixtures": 36,
+  "head_records": 12096,
+  "causal_tiles": 11063808,
+  "quality_cases": 186,
+  "timing_repeats": 120
+}

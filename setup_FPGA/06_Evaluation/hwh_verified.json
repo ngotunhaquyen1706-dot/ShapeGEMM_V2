@@ -1,0 +1,31 @@
+{
+  "xsa_sha256": "302afd5af60e10546bcfdaa4ceba7fef43da0855b491f061b6b0b315a9e14a5c",
+  "hwh_sha256": "833e1a275d33f244623a2ec1d731b2c36651bf00ff58e0447f3eecff9738a63e",
+  "embedded_bitstream_sha256": "f6866ecd29184d6d36d86e0dabd329d1b7af4718844eb091bb886db675ce3858",
+  "dma": {
+    "base": "0xA0000000",
+    "range_bytes": 65536,
+    "instances": 1,
+    "channels": [
+      "MM2S",
+      "S2MM"
+    ],
+    "mode": "simple_polling",
+    "scatter_gather": false,
+    "dre": false,
+    "memory_width_bits": 64,
+    "stream_width_bits": 64,
+    "address_width_bits": 32,
+    "length_width_bits": 26,
+    "alignment_bytes": 8,
+    "ddr_start": "0x00000000",
+    "ddr_end_inclusive": "0x7FFFFFFF"
+  },
+  "accelerator": {
+    "base": "0xA0010000",
+    "range_bytes": 4096,
+    "ip_version": "2.1"
+  },
+  "hwh_clock_hz": 99999001,
+  "connected_irqs": []
+}
