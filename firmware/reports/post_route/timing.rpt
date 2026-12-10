@@ -1,0 +1,571 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date              : Thu Dec 10 16:09:49 2026
+| Host              : DESKTOP-RL9VN0K running 64-bit major release  (build 9200)
+| Command           : report_timing_summary -file D:/GEMM/reports_v2_1/post_route/timing.rpt
+| Design            : ShapeGEMM_system_wrapper
+| Device            : xck26-sfvc784
+| Speed File        : -2LV  PRODUCTION 1.30 05-15-2022
+| Temperature Grade : C
+---------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (0)
+6. checking no_output_delay (0)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (0)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (0)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      1.754        0.000                      0               304130        0.010        0.000                      0               304130        2.000        0.000                       0                 68096  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock                                    Waveform(ns)       Period(ns)      Frequency(MHz)
+-----                                    ------------       ----------      --------------
+ShapeGEMM_system_i/clk_wiz/inst/clk_in1  {0.000 5.000}      10.000          100.000         
+  clk_out1_ShapeGEMM_system_clk_wiz_1    {0.000 5.000}      10.000          100.000         
+clk_pl_0                                 {0.000 5.000}      10.000          100.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock                                        WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----                                        -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+ShapeGEMM_system_i/clk_wiz/inst/clk_in1                                                                                                                                                    2.000        0.000                       0                     1  
+  clk_out1_ShapeGEMM_system_clk_wiz_1          1.754        0.000                      0               256766        0.010        0.000                      0               256766        3.500        0.000                       0                 68095  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group                           From Clock                           To Clock                                 WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------                           ----------                           --------                                 -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+**async_default**                    clk_out1_ShapeGEMM_system_clk_wiz_1  clk_out1_ShapeGEMM_system_clk_wiz_1        5.360        0.000                      0                47364        0.262        0.000                      0                47364  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  ShapeGEMM_system_i/clk_wiz/inst/clk_in1
+  To Clock:  ShapeGEMM_system_i/clk_wiz/inst/clk_in1
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack        2.000ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         ShapeGEMM_system_i/clk_wiz/inst/clk_in1
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { ShapeGEMM_system_i/clk_wiz/inst/clk_in1 }
+
+Check Type        Corner  Lib Pin            Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location   Pin
+Min Period        n/a     MMCME4_ADV/CLKIN1  n/a            1.071         10.000      8.929      MMCM_X0Y0  ShapeGEMM_system_i/clk_wiz/inst/mmcme4_adv_inst/CLKIN1
+Max Period        n/a     MMCME4_ADV/CLKIN1  n/a            100.000       10.000      90.000     MMCM_X0Y0  ShapeGEMM_system_i/clk_wiz/inst/mmcme4_adv_inst/CLKIN1
+Low Pulse Width   Slow    MMCME4_ADV/CLKIN1  n/a            3.000         5.000       2.000      MMCM_X0Y0  ShapeGEMM_system_i/clk_wiz/inst/mmcme4_adv_inst/CLKIN1
+High Pulse Width  Slow    MMCME4_ADV/CLKIN1  n/a            3.000         5.000       2.000      MMCM_X0Y0  ShapeGEMM_system_i/clk_wiz/inst/mmcme4_adv_inst/CLKIN1
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_out1_ShapeGEMM_system_clk_wiz_1
+  To Clock:  clk_out1_ShapeGEMM_system_clk_wiz_1
+
+Setup :            0  Failing Endpoints,  Worst Slack        1.754ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.010ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        3.500ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             1.754ns  (required time - arrival time)
+  Source:                 ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/reps/query_codes_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by clk_out1_ShapeGEMM_system_clk_wiz_1  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/dot_engine/segment_sum_reg[19]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_ShapeGEMM_system_clk_wiz_1  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_out1_ShapeGEMM_system_clk_wiz_1
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_out1_ShapeGEMM_system_clk_wiz_1 rise@10.000ns - clk_out1_ShapeGEMM_system_clk_wiz_1 rise@0.000ns)
+  Data Path Delay:        7.867ns  (logic 3.493ns (44.399%)  route 4.374ns (55.601%))
+  Logic Levels:           15  (CARRY8=7 LUT2=5 LUT3=1 LUT4=1 LUT6=1)
+  Clock Path Skew:        -0.353ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.534ns = ( 15.534 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.466ns
+    Clock Pessimism Removal (CPR):    -0.422ns
+  Clock Uncertainty:      0.068ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.116ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.413ns (routing 0.826ns, distribution 1.587ns)
+  Clock Net Delay (Destination): 1.939ns (routing 0.761ns, distribution 1.178ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_ShapeGEMM_system_clk_wiz_1 rise edge)
+                                                      0.000     0.000 r  
+    BUFG_PS_X0Y86        BUFG_PS                      0.000     0.000 r  ShapeGEMM_system_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           2.764     2.764    ShapeGEMM_system_i/clk_wiz/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     2.661 r  ShapeGEMM_system_i/clk_wiz/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.348     3.009    ShapeGEMM_system_i/clk_wiz/inst/clk_out1_ShapeGEMM_system_clk_wiz_1
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     3.053 r  ShapeGEMM_system_i/clk_wiz/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=73241, routed)       2.413     5.466    ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/reps/aclk
+    RAMB36_X1Y23         RAMB36E2                                     r  ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/reps/query_codes_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y23         RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_DOUTADOUT[27])
+                                                      1.209     6.675 f  ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/reps/query_codes_reg_0/DOUTADOUT[27]
+                         net (fo=22, routed)          0.694     7.369    ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/reps/q_codes[27]
+    SLICE_X51Y117        LUT2 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.225     7.594 r  ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/reps/segment_sum[7]_i_273/O
+                         net (fo=1, routed)           0.504     8.098    ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/reps/segment_sum[7]_i_273_n_0
+    SLICE_X48Y118        LUT6 (Prop_D6LUT_SLICEL_I1_O)
+                                                      0.152     8.250 r  ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/reps/segment_sum[7]_i_160/O
+                         net (fo=1, routed)           0.013     8.263    ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/reps/segment_sum[7]_i_160_n_0
+    SLICE_X48Y118        CARRY8 (Prop_CARRY8_SLICEL_S[3]_O[3])
+                                                      0.079     8.342 r  ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/reps/segment_sum_reg[7]_i_86/O[3]
+                         net (fo=2, routed)           0.599     8.940    ShapeGEMM_system_i/shapegemm_0/inst_n_468
+    SLICE_X51Y116        LUT3 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.081     9.021 r  ShapeGEMM_system_i/shapegemm_0/segment_sum[15]_i_154/O
+                         net (fo=2, routed)           0.541     9.562    ShapeGEMM_system_i/shapegemm_0/segment_sum[15]_i_154_n_0
+    SLICE_X48Y116        LUT4 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.057     9.619 r  ShapeGEMM_system_i/shapegemm_0/segment_sum[15]_i_162/O
+                         net (fo=1, routed)           0.013     9.632    ShapeGEMM_system_i/shapegemm_0/segment_sum[15]_i_162_n_0
+    SLICE_X48Y116        CARRY8 (Prop_CARRY8_SLICEL_S[3]_O[5])
+                                                      0.258     9.890 r  ShapeGEMM_system_i/shapegemm_0/segment_sum_reg[15]_i_94/O[5]
+                         net (fo=1, routed)           0.490    10.380    ShapeGEMM_system_i/shapegemm_0/core/predictor/dot_engine/products[3]_7[9]
+    SLICE_X49Y117        LUT2 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.058    10.438 r  ShapeGEMM_system_i/shapegemm_0/segment_sum[15]_i_49/O
+                         net (fo=1, routed)           0.013    10.451    ShapeGEMM_system_i/shapegemm_0/segment_sum[15]_i_49_n_0
+    SLICE_X49Y117        CARRY8 (Prop_CARRY8_SLICEL_S[1]_O[5])
+                                                      0.326    10.777 r  ShapeGEMM_system_i/shapegemm_0/segment_sum_reg[15]_i_21/O[5]
+                         net (fo=2, routed)           0.576    11.353    ShapeGEMM_system_i/shapegemm_0/segment_sum_reg[15]_i_21_n_10
+    SLICE_X46Y117        LUT2 (Prop_F6LUT_SLICEL_I0_O)
+                                                      0.187    11.540 r  ShapeGEMM_system_i/shapegemm_0/segment_sum[15]_i_24/O
+                         net (fo=1, routed)           0.015    11.555    ShapeGEMM_system_i/shapegemm_0/segment_sum[15]_i_24_n_0
+    SLICE_X46Y117        CARRY8 (Prop_CARRY8_SLICEL_S[5]_O[7])
+                                                      0.194    11.749 r  ShapeGEMM_system_i/shapegemm_0/segment_sum_reg[15]_i_11/O[7]
+                         net (fo=2, routed)           0.210    11.960    ShapeGEMM_system_i/shapegemm_0/core/predictor/dot_engine/sum4[0]_8[15]
+    SLICE_X44Y117        LUT2 (Prop_H6LUT_SLICEL_I0_O)
+                                                      0.137    12.097 r  ShapeGEMM_system_i/shapegemm_0/segment_sum[15]_i_12/O
+                         net (fo=1, routed)           0.015    12.112    ShapeGEMM_system_i/shapegemm_0/segment_sum[15]_i_12_n_0
+    SLICE_X44Y117        CARRY8 (Prop_CARRY8_SLICEL_S[7]_CO[7])
+                                                      0.172    12.284 r  ShapeGEMM_system_i/shapegemm_0/segment_sum_reg[15]_i_2/CO[7]
+                         net (fo=1, routed)           0.030    12.314    ShapeGEMM_system_i/shapegemm_0/segment_sum_reg[15]_i_2_n_0
+    SLICE_X44Y118        CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.078    12.392 r  ShapeGEMM_system_i/shapegemm_0/segment_sum_reg[19]_i_3/O[0]
+                         net (fo=2, routed)           0.610    13.002    ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/dot_engine/sum8[0]_0[16]
+    SLICE_X35Y118        LUT2 (Prop_A6LUT_SLICEM_I0_O)
+                                                      0.083    13.085 r  ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/dot_engine/segment_sum[19]_i_6/O
+                         net (fo=1, routed)           0.017    13.102    ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/dot_engine/segment_sum[19]_i_6_n_0
+    SLICE_X35Y118        CARRY8 (Prop_CARRY8_SLICEM_S[0]_O[3])
+                                                      0.197    13.299 r  ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/dot_engine/segment_sum_reg[19]_i_2/O[3]
+                         net (fo=1, routed)           0.034    13.333    ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/dot_engine/sum16[19]
+    SLICE_X35Y118        FDRE                                         r  ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/dot_engine/segment_sum_reg[19]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_ShapeGEMM_system_clk_wiz_1 rise edge)
+                                                     10.000    10.000 r  
+    BUFG_PS_X0Y86        BUFG_PS                      0.000    10.000 r  ShapeGEMM_system_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           2.510    12.510    ShapeGEMM_system_i/clk_wiz/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739    13.249 r  ShapeGEMM_system_i/clk_wiz/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.307    13.556    ShapeGEMM_system_i/clk_wiz/inst/clk_out1_ShapeGEMM_system_clk_wiz_1
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039    13.595 r  ShapeGEMM_system_i/clk_wiz/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=73241, routed)       1.939    15.534    ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/dot_engine/aclk
+    SLICE_X35Y118        FDRE                                         r  ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/dot_engine/segment_sum_reg[19]/C
+                         clock pessimism             -0.422    15.112    
+                         clock uncertainty           -0.068    15.044    
+    SLICE_X35Y118        FDRE (Setup_DFF_SLICEM_C_D)
+                                                      0.043    15.087    ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/dot_engine/segment_sum_reg[19]
+  -------------------------------------------------------------------
+                         required time                         15.087    
+                         arrival time                         -13.333    
+  -------------------------------------------------------------------
+                         slack                                  1.754    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.010ns  (arrival time - required time)
+  Source:                 ShapeGEMM_system_i/axi_mem_sc/inst/m00_nodes/m00_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_reg.doutb_reg_reg[84]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_ShapeGEMM_system_clk_wiz_1  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            ShapeGEMM_system_i/axi_mem_sc/inst/switchboards/r_switchboard/inst/gen_mi[0].inst_opipe_payld/gen_pipe[1].pipe_reg[1][84]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_ShapeGEMM_system_clk_wiz_1  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_out1_ShapeGEMM_system_clk_wiz_1
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk_out1_ShapeGEMM_system_clk_wiz_1 rise@0.000ns - clk_out1_ShapeGEMM_system_clk_wiz_1 rise@0.000ns)
+  Data Path Delay:        0.235ns  (logic 0.114ns (48.511%)  route 0.121ns (51.489%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.123ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    5.426ns
+    Source Clock Delay      (SCD):    5.722ns
+    Clock Pessimism Removal (CPR):    -0.420ns
+  Clock Net Delay (Source):      2.127ns (routing 0.761ns, distribution 1.366ns)
+  Clock Net Delay (Destination): 2.373ns (routing 0.826ns, distribution 1.547ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_ShapeGEMM_system_clk_wiz_1 rise edge)
+                                                      0.000     0.000 r  
+    BUFG_PS_X0Y86        BUFG_PS                      0.000     0.000 r  ShapeGEMM_system_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           2.510     2.510    ShapeGEMM_system_i/clk_wiz/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739     3.249 r  ShapeGEMM_system_i/clk_wiz/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.307     3.556    ShapeGEMM_system_i/clk_wiz/inst/clk_out1_ShapeGEMM_system_clk_wiz_1
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039     3.595 r  ShapeGEMM_system_i/clk_wiz/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=73241, routed)       2.127     5.722    ShapeGEMM_system_i/axi_mem_sc/inst/m00_nodes/m00_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/clka
+    SLICE_X7Y88          FDRE                                         r  ShapeGEMM_system_i/axi_mem_sc/inst/m00_nodes/m00_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_reg.doutb_reg_reg[84]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y88          FDRE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.114     5.836 r  ShapeGEMM_system_i/axi_mem_sc/inst/m00_nodes/m00_r_node/inst/inst_mi_handler/gen_normal_area.inst_fifo_node_payld/gen_xpm_memory_fifo.inst_fifo/gen_mem_rep[0].inst_xpm_memory/xpm_memory_base_inst/gen_rd_b.gen_rd_b_synth_template.gen_rf_narrow_reg.doutb_reg_reg[84]/Q
+                         net (fo=1, routed)           0.121     5.957    ShapeGEMM_system_i/axi_mem_sc/inst/switchboards/r_switchboard/inst/gen_mi[0].inst_opipe_payld/s_sc_payld[72]
+    SLICE_X8Y88          FDRE                                         r  ShapeGEMM_system_i/axi_mem_sc/inst/switchboards/r_switchboard/inst/gen_mi[0].inst_opipe_payld/gen_pipe[1].pipe_reg[1][84]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_ShapeGEMM_system_clk_wiz_1 rise edge)
+                                                      0.000     0.000 r  
+    BUFG_PS_X0Y86        BUFG_PS                      0.000     0.000 r  ShapeGEMM_system_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           2.764     2.764    ShapeGEMM_system_i/clk_wiz/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     2.661 r  ShapeGEMM_system_i/clk_wiz/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.348     3.009    ShapeGEMM_system_i/clk_wiz/inst/clk_out1_ShapeGEMM_system_clk_wiz_1
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     3.053 r  ShapeGEMM_system_i/clk_wiz/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=73241, routed)       2.373     5.426    ShapeGEMM_system_i/axi_mem_sc/inst/switchboards/r_switchboard/inst/gen_mi[0].inst_opipe_payld/aclk
+    SLICE_X8Y88          FDRE                                         r  ShapeGEMM_system_i/axi_mem_sc/inst/switchboards/r_switchboard/inst/gen_mi[0].inst_opipe_payld/gen_pipe[1].pipe_reg[1][84]/C
+                         clock pessimism              0.420     5.846    
+    SLICE_X8Y88          FDRE (Hold_EFF2_SLICEM_C_D)
+                                                      0.102     5.948    ShapeGEMM_system_i/axi_mem_sc/inst/switchboards/r_switchboard/inst/gen_mi[0].inst_opipe_payld/gen_pipe[1].pipe_reg[1][84]
+  -------------------------------------------------------------------
+                         required time                         -5.948    
+                         arrival time                           5.957    
+  -------------------------------------------------------------------
+                         slack                                  0.010    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_out1_ShapeGEMM_system_clk_wiz_1
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { ShapeGEMM_system_i/clk_wiz/inst/mmcme4_adv_inst/CLKOUT0 }
+
+Check Type        Corner  Lib Pin          Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     PS8/MAXIGP0ACLK  n/a            3.000         10.000      7.000      PS8_X0Y0  ShapeGEMM_system_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+Low Pulse Width   Slow    PS8/MAXIGP0ACLK  n/a            1.500         5.000       3.500      PS8_X0Y0  ShapeGEMM_system_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+High Pulse Width  Slow    PS8/MAXIGP0ACLK  n/a            1.500         5.000       3.500      PS8_X0Y0  ShapeGEMM_system_i/zynq_ultra_ps_e_0/inst/PS8_i/MAXIGP0ACLK
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  clk_out1_ShapeGEMM_system_clk_wiz_1
+  To Clock:  clk_out1_ShapeGEMM_system_clk_wiz_1
+
+Setup :            0  Failing Endpoints,  Worst Slack        5.360ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.262ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             5.360ns  (required time - arrival time)
+  Source:                 ShapeGEMM_system_i/shapegemm_0/inst/core/state_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_ShapeGEMM_system_clk_wiz_1  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            ShapeGEMM_system_i/shapegemm_0/inst/core/operands/array_core/u_processing_element_array/g_pe_row[13].u_processing_element_row/g_pe_column[1].u_processing_element/r_partial_sum_d1_reg[0]/CLR
+                            (recovery check against rising-edge clock clk_out1_ShapeGEMM_system_clk_wiz_1  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_out1_ShapeGEMM_system_clk_wiz_1 rise@10.000ns - clk_out1_ShapeGEMM_system_clk_wiz_1 rise@0.000ns)
+  Data Path Delay:        4.284ns  (logic 0.500ns (11.671%)  route 3.784ns (88.329%))
+  Logic Levels:           3  (BUFGCE=1 LUT2=1 LUT6=1)
+  Clock Path Skew:        -0.195ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.534ns = ( 15.534 - 10.000 ) 
+    Source Clock Delay      (SCD):    5.255ns
+    Clock Pessimism Removal (CPR):    -0.474ns
+  Clock Uncertainty:      0.068ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.116ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.202ns (routing 0.826ns, distribution 1.376ns)
+  Clock Net Delay (Destination): 1.939ns (routing 0.761ns, distribution 1.178ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_ShapeGEMM_system_clk_wiz_1 rise edge)
+                                                      0.000     0.000 r  
+    BUFG_PS_X0Y86        BUFG_PS                      0.000     0.000 r  ShapeGEMM_system_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           2.764     2.764    ShapeGEMM_system_i/clk_wiz/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     2.661 r  ShapeGEMM_system_i/clk_wiz/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.348     3.009    ShapeGEMM_system_i/clk_wiz/inst/clk_out1_ShapeGEMM_system_clk_wiz_1
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     3.053 r  ShapeGEMM_system_i/clk_wiz/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=73241, routed)       2.202     5.255    ShapeGEMM_system_i/shapegemm_0/inst/core/aclk
+    SLICE_X42Y95         FDRE                                         r  ShapeGEMM_system_i/shapegemm_0/inst/core/state_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X42Y95         FDRE (Prop_AFF2_SLICEL_C_Q)
+                                                      0.116     5.371 f  ShapeGEMM_system_i/shapegemm_0/inst/core/state_reg[3]/Q
+                         net (fo=129, routed)         0.577     5.948    ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/score_unit/score_value_reg[22]_0[3]
+    SLICE_X33Y99         LUT6 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.188     6.136 f  ShapeGEMM_system_i/shapegemm_0/inst/core/predictor/score_unit/query_codes_reg_0_i_13/O
+                         net (fo=77, routed)          0.912     7.047    ShapeGEMM_system_i/shapegemm_0/inst/core/operands/array_core/u_processing_element_array/g_pe_row[26].u_processing_element_row/g_pe_column[30].u_processing_element/cancelled
+    SLICE_X26Y91         LUT2 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.152     7.199 f  ShapeGEMM_system_i/shapegemm_0/inst/core/operands/array_core/u_processing_element_array/g_pe_row[26].u_processing_element_row/g_pe_column[30].u_processing_element/FSM_sequential_state[2]_i_1__0_lopt_replica/O
+                         net (fo=1, routed)           0.664     7.863    ShapeGEMM_system_i/shapegemm_0/inst/core/operands/array_core/u_processing_element_array/g_pe_row[26].u_processing_element_row/g_pe_column[30].u_processing_element/O_replN
+    BUFGCE_X0Y25         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.044     7.907 f  ShapeGEMM_system_i/shapegemm_0/inst/core/operands/array_core/u_processing_element_array/g_pe_row[26].u_processing_element_row/g_pe_column[30].u_processing_element/soft_reset_reg_BUFG_inst/O
+                         net (fo=47323, routed)       1.632     9.539    ShapeGEMM_system_i/shapegemm_0/inst/core/operands/array_core/u_processing_element_array/g_pe_row[13].u_processing_element_row/g_pe_column[1].u_processing_element/r_partial_sum_d1_reg[0]_1
+    SLICE_X32Y45         FDCE                                         f  ShapeGEMM_system_i/shapegemm_0/inst/core/operands/array_core/u_processing_element_array/g_pe_row[13].u_processing_element_row/g_pe_column[1].u_processing_element/r_partial_sum_d1_reg[0]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_ShapeGEMM_system_clk_wiz_1 rise edge)
+                                                     10.000    10.000 r  
+    BUFG_PS_X0Y86        BUFG_PS                      0.000    10.000 r  ShapeGEMM_system_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           2.510    12.510    ShapeGEMM_system_i/clk_wiz/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739    13.249 r  ShapeGEMM_system_i/clk_wiz/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.307    13.556    ShapeGEMM_system_i/clk_wiz/inst/clk_out1_ShapeGEMM_system_clk_wiz_1
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.039    13.595 r  ShapeGEMM_system_i/clk_wiz/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=73241, routed)       1.939    15.534    ShapeGEMM_system_i/shapegemm_0/inst/core/operands/array_core/u_processing_element_array/g_pe_row[13].u_processing_element_row/g_pe_column[1].u_processing_element/aclk
+    SLICE_X32Y45         FDCE                                         r  ShapeGEMM_system_i/shapegemm_0/inst/core/operands/array_core/u_processing_element_array/g_pe_row[13].u_processing_element_row/g_pe_column[1].u_processing_element/r_partial_sum_d1_reg[0]/C
+                         clock pessimism             -0.474    15.060    
+                         clock uncertainty           -0.068    14.992    
+    SLICE_X32Y45         FDCE (Recov_DFF_SLICEM_C_CLR)
+                                                     -0.093    14.899    ShapeGEMM_system_i/shapegemm_0/inst/core/operands/array_core/u_processing_element_array/g_pe_row[13].u_processing_element_row/g_pe_column[1].u_processing_element/r_partial_sum_d1_reg[0]
+  -------------------------------------------------------------------
+                         required time                         14.899    
+                         arrival time                          -9.539    
+  -------------------------------------------------------------------
+                         slack                                  5.360    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.262ns  (arrival time - required time)
+  Source:                 ShapeGEMM_system_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.gcc_rst.sckt_wr_rst_cc_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_ShapeGEMM_system_clk_wiz_1  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            ShapeGEMM_system_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_d1_reg[1]/CLR
+                            (removal check against rising-edge clock clk_out1_ShapeGEMM_system_clk_wiz_1  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_ShapeGEMM_system_clk_wiz_1 rise@0.000ns - clk_out1_ShapeGEMM_system_clk_wiz_1 rise@0.000ns)
+  Data Path Delay:        0.263ns  (logic 0.121ns (45.936%)  route 0.142ns (54.064%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.019ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    3.203ns
+    Source Clock Delay      (SCD):    3.558ns
+    Clock Pessimism Removal (CPR):    -0.373ns
+  Clock Net Delay (Source):      1.273ns (routing 0.455ns, distribution 0.818ns)
+  Clock Net Delay (Destination): 1.387ns (routing 0.493ns, distribution 0.894ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_ShapeGEMM_system_clk_wiz_1 rise edge)
+                                                      0.000     0.000 r  
+    BUFG_PS_X0Y86        BUFG_PS                      0.000     0.000 r  ShapeGEMM_system_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.517     1.517    ShapeGEMM_system_i/clk_wiz/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.566     2.083 r  ShapeGEMM_system_i/clk_wiz/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.179     2.262    ShapeGEMM_system_i/clk_wiz/inst/clk_out1_ShapeGEMM_system_clk_wiz_1
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.023     2.285 r  ShapeGEMM_system_i/clk_wiz/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=73241, routed)       1.273     3.558    ShapeGEMM_system_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/clk
+    SLICE_X11Y102        FDRE                                         r  ShapeGEMM_system_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.gcc_rst.sckt_wr_rst_cc_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X11Y102        FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.084     3.642 f  ShapeGEMM_system_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.gcc_rst.sckt_wr_rst_cc_reg[0]/Q
+                         net (fo=3, routed)           0.054     3.696    ShapeGEMM_system_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gnsckt_wrst.gcc_rst.sckt_wr_rst_cc[0]
+    SLICE_X11Y102        LUT3 (Prop_G6LUT_SLICEL_I1_O)
+                                                      0.037     3.733 f  ShapeGEMM_system_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/gpregsm1.curr_fwft_state[1]_i_2/O
+                         net (fo=32, routed)          0.088     3.821    ShapeGEMM_system_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_d1_reg[4]_1
+    SLICE_X11Y104        FDCE                                         f  ShapeGEMM_system_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_d1_reg[1]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_ShapeGEMM_system_clk_wiz_1 rise edge)
+                                                      0.000     0.000 r  
+    BUFG_PS_X0Y86        BUFG_PS                      0.000     0.000 r  ShapeGEMM_system_i/zynq_ultra_ps_e_0/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.665     1.665    ShapeGEMM_system_i/clk_wiz/inst/clk_in1
+    MMCM_X0Y0            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.079     1.586 r  ShapeGEMM_system_i/clk_wiz/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.204     1.790    ShapeGEMM_system_i/clk_wiz/inst/clk_out1_ShapeGEMM_system_clk_wiz_1
+    BUFGCE_X0Y13         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.026     1.816 r  ShapeGEMM_system_i/clk_wiz/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=73241, routed)       1.387     3.203    ShapeGEMM_system_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/clk
+    SLICE_X11Y104        FDCE                                         r  ShapeGEMM_system_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_d1_reg[1]/C
+                         clock pessimism              0.373     3.577    
+    SLICE_X11Y104        FDCE (Remov_HFF2_SLICEL_C_CLR)
+                                                     -0.018     3.559    ShapeGEMM_system_i/ps8_0_axi_periph/s00_couplers/auto_ds/inst/gen_downsizer.gen_simple_downsizer.axi_downsizer_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_d1_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -3.559    
+                         arrival time                           3.821    
+  -------------------------------------------------------------------
+                         slack                                  0.262    
+
+
+
+
+

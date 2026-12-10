@@ -1,0 +1,13 @@
+/* Merge into the static KV260 board DT after the PL is loaded at boot.
+ * Disable the existing AXI DMA node and accelerator node in that same DT.
+ * Keep HP0 noncoherent. Do not add dma-coherent or interrupts.
+ */
+ / {
+    shapegemm_poll: shapegemm-poll@a0000000 {
+        compatible = "shapegemm,v2-1-poll";
+        reg = <0x0 0xa0000000 0x0 0x10000>,
+              <0x0 0xa0010000 0x0 0x1000>;
+        status = "okay";
+    };
+};
+

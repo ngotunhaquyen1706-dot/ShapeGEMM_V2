@@ -1,0 +1,7 @@
+config SHAPEGEMM_V2_1_POLL
+    bool "ShapeGEMM V2.1 dedicated AXI DMA polling"
+    depends on ARM64 && OF && HAS_DMA
+    help
+      Owns the ShapeGEMM V2.1 and AXI DMA register windows with kernel-managed
+      coherent DMA buffers. Requires a static device tree and a loaded PL.
+
