@@ -19,7 +19,24 @@ module tb_predictor_top;
     logic [63:0] mask_rd_row;
     logic [6:0] kept_block_count;
     integer idx;
-    predictor_top #(.COEFFICIENT_FILE("ShapeGEMM_V2/sim/coefficients_test.mem")) dut (.*);
+    logic coeff_table_valid = 0, coeff_wr_en = 0;
+    logic [9:0] coeff_wr_addr;
+    logic [38:0] coeff_wr_data;
+    logic [38:0] coeff_fixture [0:1007];
+
+    task automatic load_coefficients;
+        $readmemh("ShapeGEMM_V2/sim/coefficients_test.mem", coeff_fixture);
+        for (int word_index = 0; word_index < 1008; word_index++) begin
+            coeff_wr_en = 1;
+            coeff_wr_addr = 10'(word_index);
+            coeff_wr_data = coeff_fixture[word_index];
+            @(negedge clk);
+        end
+        coeff_wr_en = 0;
+        coeff_table_valid = 1;
+    endtask
+
+    predictor_top dut (.*);
 
     task automatic load_rep(input logic is_key, input logic [5:0] addr, input logic zero_vec);
         begin
@@ -46,6 +63,7 @@ module tb_predictor_top;
         rep_wr_scale=0; start=0; num_groups=4; profile=0; layer=0; head=0;
         mask_rd_query=0; mask_rd_key=0; mask_rd_row_query=0;
         repeat(2) @(negedge clk); rst=0;
+        load_coefficients();
         #1; if(config_valid) $fatal(1,"incomplete representative set accepted");
         for(idx=0;idx<4;idx=idx+1) load_rep(0,idx,0);
         for(idx=0;idx<4;idx=idx+1) load_rep(1,idx,(idx==1));

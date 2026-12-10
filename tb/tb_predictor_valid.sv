@@ -18,7 +18,24 @@ module tb_predictor_valid;
     localparam logic [511:0] CODES = {64{8'd7}};
     localparam logic [19:0] SCALE = 20'd65536;
 
-    predictor_top #(.COEFFICIENT_FILE("ShapeGEMM_V2/sim/coefficients_test.mem")) dut (.*);
+    logic coeff_table_valid = 0, coeff_wr_en = 0;
+    logic [9:0] coeff_wr_addr;
+    logic [38:0] coeff_wr_data;
+    logic [38:0] coeff_fixture [0:1007];
+
+    task automatic load_coefficients;
+        $readmemh("ShapeGEMM_V2/sim/coefficients_test.mem", coeff_fixture);
+        for (int word_index = 0; word_index < 1008; word_index++) begin
+            coeff_wr_en = 1;
+            coeff_wr_addr = 10'(word_index);
+            coeff_wr_data = coeff_fixture[word_index];
+            @(negedge clk);
+        end
+        coeff_wr_en = 0;
+        coeff_table_valid = 1;
+    endtask
+
+    predictor_top dut (.*);
 
     task automatic check_maps(input logic [63:0] q_map, k_map);
         if (dut.reps.query_valid !== q_map || dut.reps.key_valid !== k_map)
@@ -93,6 +110,7 @@ module tb_predictor_valid;
         repeat(2) @(negedge clk);
         check_maps('0,'0);
         rst=0;
+        load_coefficients();
         try_start(0);
         $display("PASS TC01: reset maps");
         load(0,64,1,1,CODES);

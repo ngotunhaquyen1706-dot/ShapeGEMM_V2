@@ -2,7 +2,13 @@
 
 Mọi beat 64 bit có TKEEP=0xFF. Header là số nguyên little-endian 64 bit, tiếp theo là payload từ word thấp lên word cao. Lane 0 ở bit thấp nhất. Host ghi 0 ở bit dành riêng. Padding token theo hợp đồng lõi. [Định dạng operand](../HOST_INTERFACE.md)
 
-## MM2S
+## MM2S nạp Lambda/Delta
+
+Sau COEFF_CTRL.BEGIN, gửi một frame 8.064 byte gồm đúng 1.008 beat, từ địa chỉ coefficient 0 đến 1.007. Frame không có header. Mỗi beat có TDATA[63:39]=0, Lambda unsigned Q14 ở [38:24], Delta signed Q12 ở [23:0] và TKEEP=0xFF. Chỉ beat 1.008 đặt TLAST=1. Địa chỉ là `profile*336 + layer*14 + head`. DDR lưu mỗi beat dưới dạng uint64 little-endian.
+
+Giữ TVALID và beat ổn định khi TREADY thấp. Chỉ handshake hợp lệ mới ghi RAM và tăng WORD_COUNT. Loader vẫn nhận beat đến trước COMMIT để báo lỗi nếu có dữ liệu thừa sau TLAST. CPU đợi DMA hoàn tất và kiểm tra COEFF_STATUS trước COMMIT.
+
+## MM2S inference
 
 | Loại [2:0] | Header | Payload và kích thước record |
 |---|---|---|

@@ -1,9 +1,12 @@
 `timescale 1ns/1ps
 module shapegemm_v2_top #(
-    parameter COEFFICIENT_FILE = "ShapeGEMM_V2/sim/coefficients_test.mem",
     parameter integer WORKSPACE_TILES = 64,
     parameter WORKSPACE_RAM_STYLE = "ultra"
 ) (
+    input logic coeff_table_valid,
+    input logic coeff_wr_en,
+    input logic [9:0] coeff_wr_addr,
+    input logic [38:0] coeff_wr_data,
     input logic clk, rst,
     input logic cfg_valid,
     output logic cfg_ready,
@@ -194,7 +197,8 @@ module shapegemm_v2_top #(
         a8_tile == tile_index && a8_chunk == chunk_index && a8_batch == batch_index &&
         a8_row == stream_row && !(|forbidden_a8);
 
-    predictor_top #(.COEFFICIENT_FILE(COEFFICIENT_FILE)) predictor (
+    predictor_top predictor (
+        .coeff_table_valid, .coeff_wr_en, .coeff_wr_addr, .coeff_wr_data,
         .clk, .rst, .abort_job(cancelled), .rep_wr_en(rep_valid && rep_ready && !rep_bad),
         .rep_wr_error(rep_code_error), .rep_wr_is_key(rep_key), .rep_wr_addr(rep_block), .rep_wr_segment(rep_segment), .rep_wr_codes(rep_codes),
         .rep_wr_scale(rep_scale), .start(start && start_ready && !cancelled), .num_groups(blocks),
@@ -305,7 +309,7 @@ module shapegemm_v2_top #(
             if (v_write) v_words <= v_words + 1'b1;
 
             case (state)
-                IDLE: if (cfg_valid) begin
+                IDLE: if (cfg_valid && coeff_table_valid) begin
                     error <= 0;
                     error_code <= 0;
                     status_job <= cfg_job;

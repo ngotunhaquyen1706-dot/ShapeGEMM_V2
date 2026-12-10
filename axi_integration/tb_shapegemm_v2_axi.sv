@@ -23,8 +23,7 @@ module tb_shapegemm_v2_axi;
     int fd, job;
     string vector_path;
 
-    shapegemm_v2_axi_top #(.COEFFICIENT_FILE("coefficients_test.mem"),
-                          .WORKSPACE_TILES(WORKSPACE_TILES)) dut (.*);
+    shapegemm_v2_axi_top #(.WORKSPACE_TILES(WORKSPACE_TILES)) dut (.*);
 
     task automatic check(input bit ok, input string message);
         if (!ok) $fatal(1, "job=%0d %s", job, message);
@@ -91,6 +90,114 @@ module tb_shapegemm_v2_axi;
         do @(posedge aclk); while (!s_axis_tready);
         @(negedge aclk);
         s_axis_tvalid = 0;
+    endtask
+
+    logic [38:0] coeff_fixture [0:1007];
+
+    task automatic coeff_status(input int count, input logic [2:0] flags);
+        logic [31:0] status;
+        rd(8'h20,status);
+        check(status == ((32'(count) << 8) | 32'(flags)), "coefficient status");
+    endtask
+
+    task automatic send_table(input bit final_last = 1, input bit changed = 0);
+        for (int i=0; i<1008; i++)
+            send_beat({25'b0,coeff_fixture[i]} ^ ((changed && i==336) ? 64'd1 : 64'd0),
+                      final_last && i==1007);
+    endtask
+
+    task automatic test_coeff_loader;
+        $readmemh("coefficients_test.mem",coeff_fixture);
+        coeff_status(0,0);
+        wr(0,1,'1,2'b10);
+        wr(0,2,'1,2'b10);
+        wr(8'h20,0,'1,2'b10);
+        $display("COEFF PASS inference blocked before load");
+
+        // Keep a valid beat stalled until BEGIN opens the upload path.
+        s_axis_tvalid=1; s_axis_tdata={25'b0,coeff_fixture[0]};
+        s_axis_tlast=0; s_axis_tkeep='1;
+        repeat (4) begin
+            @(posedge aclk); check(!s_axis_tready,"unexpected idle ready");
+        end
+        @(negedge aclk);
+        fork
+            wr(8'h1c,1);
+            begin
+                do @(posedge aclk); while (!s_axis_tready);
+                @(negedge aclk); s_axis_tvalid=0;
+            end
+        join
+        coeff_status(1,1);
+        wr(0,1,'1,2'b10);
+        wr(8'h1c,1,'1,2'b10);
+        wr(8'h1c,2,'1,2'b10);
+        coeff_status(1,4);
+        $display("COEFF PASS backpressure and short upload without TLAST");
+
+        wr(8'h1c,1);
+        send_beat(0,1);
+        coeff_status(0,5);
+        wr(8'h1c,2,'1,2'b10);
+        coeff_status(0,4);
+        wr(8'h1c,1);
+        send_beat(0,0,8'h7f);
+        coeff_status(0,5);
+        wr(8'h1c,4);
+        coeff_status(0,4);
+        wr(8'h1c,1);
+        send_beat(64'h8000_0000_0000_0000,0);
+        coeff_status(0,5);
+        wr(8'h1c,4);
+        wr(8'h1c,1);
+        send_table(0);
+        coeff_status(1007,5);
+        wr(8'h1c,2,'1,2'b10);
+        $display("COEFF PASS early/missing TLAST, bad TKEEP and reserved TDATA");
+
+        wr(8'h1c,1);
+        send_table();
+        send_beat(0,0);
+        coeff_status(1008,5);
+        wr(8'h1c,2,'1,2'b10);
+        coeff_status(1008,4);
+        $display("COEFF PASS excess beat after final TLAST");
+
+        wr(8'h1c,1);
+        send_beat(0,0);
+        wr(8'h1c,4);
+        coeff_status(1,4);
+        wr(8'h1c,1);
+        send_beat(0,0);
+        wr(0,16);
+        coeff_status(1,4);
+        wr(8'h1c,1);
+        send_beat(0,0);
+        @(negedge aclk); aresetn=0;
+        repeat (4) @(negedge aclk);
+        aresetn=1;
+        coeff_status(0,0);
+        $display("COEFF PASS abort, soft reset and hardware reset during upload");
+
+        wr(8'h1c,1);
+        send_table(1,1);
+        coeff_status(1008,1);
+        wr(8'h1c,2);
+        coeff_status(1008,2);
+        check(dut.core.predictor.coefficients.ram[336] === (coeff_fixture[336] ^ 39'd1),
+              "first committed table data");
+
+        wr(8'h1c,1);
+        coeff_status(0,1);
+        send_table();
+        wr(8'h1c,2);
+        coeff_status(1008,2);
+        for (int i=0; i<1008; i++)
+            check(dut.core.predictor.coefficients.ram[i] === coeff_fixture[i],
+                  $sformatf("committed RAM word %0d",i));
+        wr(0,16);
+        coeff_status(1008,2);
+        $display("COEFF PASS full upload, replacement, all words and soft reset persistence");
     endtask
 
     task automatic send_record(input logic [63:0] header, input logic [255:0] payload,
@@ -293,6 +400,7 @@ module tb_shapegemm_v2_axi;
         logic [31:0] data;
         repeat (5) @(negedge aclk);
         aresetn=1;
+        test_coeff_loader();
         wr(8,32'h12345678);
         wr(8,32'hffeeccaa,4'b0101);
         rd(8,data);
@@ -302,6 +410,7 @@ module tb_shapegemm_v2_axi;
         wr(8,32'h00010045);
         wr(12,0);
         wr(0,1);
+        wr(8'h1c,1,'1,2'b10);
         send_beat(0,1);
         expect_error(8);
         wr(0,16);
@@ -343,6 +452,13 @@ module tb_shapegemm_v2_axi;
             wr(0,1);
             expect_error(2);
         end
+        coeff_status(1008,2);
+        @(negedge aclk); aresetn=0;
+        repeat (4) @(negedge aclk);
+        aresetn=1;
+        coeff_status(0,0);
+        wr(0,1,'1,2'b10);
+        $display("COEFF PASS persistence across jobs and hardware reset invalidation");
         $fclose(fd);
         $display("SHAPEGEMM AXI PASS jobs=%0d workspace=%0d",jobs,WORKSPACE_TILES);
         $finish;

@@ -55,6 +55,23 @@ module tb_shapegemm_v2 #(
     integer fd, stalls=0;
     string vector_path;
 
+    logic coeff_table_valid = 0, coeff_wr_en = 0;
+    logic [9:0] coeff_wr_addr;
+    logic [38:0] coeff_wr_data;
+    logic [38:0] coeff_fixture [0:1007];
+
+    task automatic load_coefficients;
+        $readmemh("ShapeGEMM_V2/sim/coefficients_test.mem", coeff_fixture);
+        for (int word_index = 0; word_index < 1008; word_index++) begin
+            coeff_wr_en = 1;
+            coeff_wr_addr = 10'(word_index);
+            coeff_wr_data = coeff_fixture[word_index];
+            @(negedge clk);
+        end
+        coeff_wr_en = 0;
+        coeff_table_valid = 1;
+    endtask
+
     shapegemm_v2_top #(.WORKSPACE_TILES(WORKSPACE_TILES)) dut (.*);
 
     task automatic check(input bit ok, input string msg);
@@ -326,6 +343,7 @@ module tb_shapegemm_v2 #(
         int jobs;
         repeat (4) @(negedge clk);
         rst=0;
+        load_coefficients();
         #1;
         @(negedge clk);
         check($value$plusargs("VECTORS=%s",vector_path)==1, "missing vectors argument");

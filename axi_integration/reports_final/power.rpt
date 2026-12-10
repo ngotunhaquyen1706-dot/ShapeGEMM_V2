@@ -1,0 +1,341 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version     : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date             : Thu Dec 10 12:09:18 2026
+| Host             : DESKTOP-RL9VN0K running 64-bit major release  (build 9200)
+| Command          : report_power -verbose -file D:/GEMM/GEMM_final_DSP/ShapeGEMM_V2/axi_integration/reports_final/power.rpt
+| Design           : shapegemm_v2_axi_top
+| Device           : xck26-sfvc784-2LV-c
+| Design State     : routed
+| Grade            : commercial
+| Process          : typical
+| Characterization : Production
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Power Report
+
+Table of Contents
+-----------------
+1. Summary
+1.1 On-Chip Components
+1.2 Power Supply Summary
+1.3 Confidence Level
+2. Settings
+2.1 Environment
+2.2 Clock Constraints
+3. Detailed Reports
+3.1 By Hierarchy
+3.2 By Clock Domain
+3.3 By Resource Type
+3.3.1 Signals
+3.3.2 CLB Logic
+3.3.3 Block RAM
+3.3.4 URAM
+3.3.5 DSPs
+
+1. Summary
+----------
+
++--------------------------+--------------+
+| Total On-Chip Power (W)  | 1.035        |
+| Design Power Budget (W)  | Unspecified* |
+| Power Budget Margin (W)  | NA           |
+| Dynamic (W)              | 0.741        |
+| Device Static (W)        | 0.293        |
+| Effective TJA (C/W)      | 2.3          |
+| Max Ambient (C)          | 82.6         |
+| Junction Temperature (C) | 27.4         |
+| Confidence Level         | Medium       |
+| Setting File             | ---          |
+| Simulation Activity File | ---          |
+| Design Nets Matched      | NA           |
++--------------------------+--------------+
+* Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
+
+
+1.1 On-Chip Components
+----------------------
+
++--------------------------+-----------+----------+-----------+-----------------+
+| On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
++--------------------------+-----------+----------+-----------+-----------------+
+| Clocks                   |     0.105 |        3 |       --- |             --- |
+| CLB Logic                |     0.103 |    99815 |       --- |             --- |
+|   LUT as Logic           |     0.074 |    25692 |    117120 |           21.94 |
+|   Register               |     0.018 |    56688 |    234240 |           24.20 |
+|   LUT as Shift Register  |     0.010 |      946 |     57600 |            1.64 |
+|   CARRY8                 |     0.001 |      511 |     14640 |            3.49 |
+|   LUT as Distributed RAM |    <0.001 |       62 |     57600 |            0.11 |
+|   BUFG                   |    <0.001 |        5 |        32 |           15.63 |
+|   Others                 |     0.000 |     2117 |       --- |             --- |
+|   F7/F8 Muxes            |     0.000 |      892 |    117120 |            0.76 |
+| Signals                  |     0.195 |    96382 |       --- |             --- |
+| Block RAM                |     0.023 |    113.5 |       144 |           78.82 |
+| URAM                     |     0.027 |       15 |        64 |           23.44 |
+| DSPs                     |     0.289 |     1031 |      1248 |           82.61 |
+| Static Power             |     0.293 |          |           |                 |
+| Total                    |     1.035 |          |           |                 |
++--------------------------+-----------+----------+-----------+-----------------+
+
+
+1.2 Power Supply Summary
+------------------------
+
++-----------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Source          | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
++-----------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Vccint          |       0.720 |     1.103 |       1.029 |      0.075 |       NA    | Unspecified | NA         |
+| Vccint_io       |       0.850 |     0.036 |       0.000 |      0.036 |       NA    | Unspecified | NA         |
+| Vccbram         |       0.850 |     0.002 |       0.001 |      0.001 |       NA    | Unspecified | NA         |
+| Vccaux          |       1.800 |     0.076 |       0.000 |      0.076 |       NA    | Unspecified | NA         |
+| Vccaux_io       |       1.800 |     0.031 |       0.000 |      0.031 |       NA    | Unspecified | NA         |
+| Vcco33          |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco25          |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco18          |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco15          |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco135         |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco12          |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco10          |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccadc          |       1.800 |     0.008 |       0.000 |      0.008 |       NA    | Unspecified | NA         |
+| VCC_PSINTFP     |       0.850 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSINTLP     |       0.850 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VPS_MGTRAVCC    |       0.850 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSINTFP_DDR |       0.850 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSPLL       |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VPS_MGTRAVTT    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSDDR_504  |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSAUX       |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSBATT      |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSDDR_PLL   |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSIO0_500  |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSIO1_501  |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSIO2_502  |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCCO_PSIO3_503  |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| VCC_PSADC       |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| MGTAVcc         |       0.900 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| MGTAVtt         |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| MGTVccaux       |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
++-----------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+
+
+1.3 Confidence Level
+--------------------
+
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| User Input Data             | Confidence | Details                                        | Action                                                                                                     |
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| Design implementation state | High       | Design is routed                               |                                                                                                            |
+| Clock nodes activity        | High       | User specified more than 95% of clocks         |                                                                                                            |
+| I/O nodes activity          | High       | User specified more than 95% of inputs         |                                                                                                            |
+| Internal nodes activity     | Medium     | User specified less than 25% of internal nodes | Provide missing internal nodes activity with simulation results or by editing the "By Resource Type" views |
+| Device models               | High       | Device models are Production                   |                                                                                                            |
+|                             |            |                                                |                                                                                                            |
+| Overall confidence level    | Medium     |                                                |                                                                                                            |
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+
+
+2. Settings
+-----------
+
+2.1 Environment
+---------------
+
++-----------------------+--------------------------+
+| Ambient Temp (C)      | 25.0                     |
+| ThetaJA (C/W)         | 2.3                      |
+| Airflow (LFM)         | 250                      |
+| Heat Sink             | medium (Medium Profile)  |
+| ThetaSA (C/W)         | 5.5                      |
+| Board Selection       | medium (10"x10")         |
+| # of Board Layers     | 12to15 (12 to 15 Layers) |
+| Board Temperature (C) | 25.0                     |
++-----------------------+--------------------------+
+
+
+2.2 Clock Constraints
+---------------------
+
++---------+--------+-----------------+
+| Clock   | Domain | Constraint (ns) |
++---------+--------+-----------------+
+| axi_clk | aclk   |            10.0 |
++---------+--------+-----------------+
+
+
+3. Detailed Reports
+-------------------
+
+3.1 By Hierarchy
+----------------
+
++----------------------+-----------+
+| Name                 | Power (W) |
++----------------------+-----------+
+| shapegemm_v2_axi_top |     0.741 |
+|   core               |     0.732 |
+|     banks[0].av_bank |     0.002 |
+|     banks[0].q_bank  |     0.002 |
+|     banks[1].av_bank |     0.007 |
+|     k_resident       |     0.007 |
+|     operands         |     0.642 |
+|       array_core     |     0.640 |
+|     predictor        |     0.031 |
+|       controller     |     0.009 |
+|       mask_store     |     0.010 |
+|       reps           |     0.008 |
+|       score_unit     |     0.003 |
+|     qk_partial       |     0.003 |
+|     v_resident       |     0.007 |
+|     workspace        |     0.028 |
++----------------------+-----------+
+
+
+3.2 By Clock Domain
+-------------------
+
++--------+-----------+-----------------+--------+-------------------------+---------------+------------+----------+-------------+------+
+| Name   | Power (W) | Frequency (MHz) | Buffer | Clock Buffer Enable (%) | Enable Signal | Bel Fanout | Sites    | Fanout/Site | Type |
++--------+-----------+-----------------+--------+-------------------------+---------------+------------+----------+-------------+------+
+| aclk   |     0.105 |          100.00 | N/A    |                     N/A | N/A           |      58865 |    17855 |        3.30 | N/A  |
+|   aclk |     0.105 |          100.00 | N/A    |                     N/A | N/A           |      58865 |    17855 |        3.30 | N/A  |
++--------+-----------+-----------------+--------+-------------------------+---------------+------------+----------+-------------+------+
+
+
+3.3 By Resource Type
+--------------------
+
+3.3.1 Signals
+-------------
+
++----------------------------------------------------------------------------------------------------------------------------------------------------+-----------+---------------------+----------+----------+--------------+---------+------------+
+| Name                                                                                                                                               | Power (W) | Signal Rate (Mtr/s) | % High   | Fanout   | Slice Fanout | Clock   | Logic Type |
++----------------------------------------------------------------------------------------------------------------------------------------------------+-----------+---------------------+----------+----------+--------------+---------+------------+
+| core/operands/array_core/weight_buffer_cnt0                                                                                                        |     0.001 |               42.29 |    31.85 |     8192 |         1974 | axi_clk | FF         |
+| core/operands/valid_d_reg_rep_n_0                                                                                                                  |    <0.001 |               44.88 |    34.41 |      145 |          102 | axi_clk | N/A        |
+| core/operands/ADDRBWRADDR[4]                                                                                                                       |    <0.001 |               46.13 |    43.16 |       70 |           69 | axi_clk | N/A        |
+| core/operands/valid_d                                                                                                                              |    <0.001 |               44.88 |    34.41 |      113 |           71 | axi_clk | N/A        |
+| core/predictor/reps/updated_segments[2]                                                                                                            |    <0.001 |               37.47 |    60.12 |      129 |           64 | axi_clk | N/A        |
+| core/operands/array_core/u_processing_element_array/g_pe_row[15].u_processing_element_row/g_pe_column[30].u_processing_element/soft_reset_reg_BUFG |    <0.001 |                1.82 |     1.69 |    47350 |         5989 | axi_clk | FF LUT     |
+| core/predictor/reps/updated_segments[0]                                                                                                            |    <0.001 |               34.62 |    60.80 |      129 |           63 | axi_clk | N/A        |
+| core/predictor/reps/updated_segments[3]                                                                                                            |    <0.001 |               32.98 |    61.46 |      129 |           66 | axi_clk | N/A        |
+| core/predictor/controller/threshold_i/rows[32][15]_i_2_n_0                                                                                         |    <0.001 |               20.54 |    20.24 |      384 |           90 | axi_clk | N/A        |
+| core/predictor/reps/updated_segments[1]                                                                                                            |    <0.001 |               29.71 |    59.55 |      129 |           61 | axi_clk | N/A        |
++----------------------------------------------------------------------------------------------------------------------------------------------------+-----------+---------------------+----------+----------+--------------+---------+------------+
+
+
+3.3.2 CLB Logic
+---------------
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------+------+-------------+------------+---------------------+----------+
+| Name                                                                                                                                                                    | Power (W) | Type | Clock (MHz) | Clock Name | Signal Rate (Mtr/s) | % High   |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------+------+-------------+------------+---------------------+----------+
+| core/operands/array_core/u_processing_element_array/g_align_output_column[6].g_output_delay[22].r_output_delay_reg[22][19]_srl23_core_operands_array_core_genblk2_c_20  |    <0.001 | SRL  |      100.00 | aclk       |               48.82 |    46.18 |
+| core/operands/array_core/u_processing_element_array/g_align_output_column[15].g_output_delay[13].r_output_delay_reg[13][17]_srl14_core_operands_array_core_genblk2_c_11 |    <0.001 | SRL  |      100.00 | aclk       |               48.77 |    46.04 |
+| core/operands/array_core/u_processing_element_array/g_align_output_column[4].g_output_delay[24].r_output_delay_reg[24][16]_srl25_core_operands_array_core_genblk2_c_22  |    <0.001 | SRL  |      100.00 | aclk       |               48.65 |    45.67 |
+| core/operands/array_core/u_processing_element_array/g_align_output_column[1].g_output_delay[27].r_output_delay_reg[27][15]_srl28_core_operands_array_core_genblk2_c_25  |    <0.001 | SRL  |      100.00 | aclk       |               48.63 |    45.63 |
+| core/operands/array_core/u_processing_element_array/g_align_output_column[19].g_output_delay[9].r_output_delay_reg[9][14]_srl10_core_operands_array_core_genblk2_c_7    |    <0.001 | SRL  |      100.00 | aclk       |               48.54 |    45.37 |
+| core/operands/array_core/u_processing_element_array/g_align_output_column[0].g_output_delay[28].r_output_delay_reg[28][13]_srl29_core_operands_array_core_genblk2_c_26  |    <0.001 | SRL  |      100.00 | aclk       |               48.31 |    44.63 |
+| core/predictor/mask_store/batch_count[6]_i_12                                                                                                                           |    <0.001 | LUT  |         N/A | Async      |               68.10 |    96.63 |
+| core/operands/array_core/u_processing_element_array/g_align_output_column[13].g_output_delay[15].r_output_delay_reg[15][7]_srl16_core_operands_array_core_genblk2_c_13  |    <0.001 | SRL  |      100.00 | aclk       |               46.76 |    40.60 |
+| core/operands/array_core/u_processing_element_array/g_align_output_column[14].g_output_delay[14].r_output_delay_reg[14][4]_srl15_core_operands_array_core_genblk2_c_12  |    <0.001 | SRL  |      100.00 | aclk       |               42.64 |    33.24 |
+| core/operands/array_core/u_processing_element_array/g_align_output_column[10].g_output_delay[18].r_output_delay_reg[18][20]_srl19_core_operands_array_core_genblk2_c_16 |    <0.001 | SRL  |      100.00 | aclk       |               48.82 |    46.20 |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------+------+-------------+------------+---------------------+----------+
+
+
+3.3.3 Block RAM
+---------------
+
++-----------------------------------+-----------+--------+-------------+--------------+---------------+-------------------+--------------+---------------+--------------+------------------+--------------+---------------+-------------------+--------------+---------------+--------------+------------------+
+| Name                              | Power (W) | Mode   | Signal Rate | Clock Name A | Clock A (MHz) | Enable Rate A (%) | Read Width A | Write Width A | Write Mode A | Write Rate A (%) | Clock Name B | Clock B (MHz) | Enable Rate B (%) | Read Width B | Write Width B | Write Mode B | Write Rate B (%) |
++-----------------------------------+-----------+--------+-------------+--------------+---------------+-------------------+--------------+---------------+--------------+------------------+--------------+---------------+-------------------+--------------+---------------+--------------+------------------+
+| Cascade Group ( 4 BRAMs )         |    <0.001 | RAMB36 |        0.14 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |             18.28 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_0  |    <0.001 | RAMB36 |        0.01 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              5.14 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_1  |    <0.001 | RAMB36 |        0.01 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.55 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_2  |    <0.001 | RAMB36 |        0.01 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.55 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_3  |    <0.001 | RAMB36 |        0.54 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.03 |           36 |            36 | WRITE_FIRST  |             0.00 |
+| Cascade Group ( 4 BRAMs )         |    <0.001 | RAMB36 |        0.14 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |             18.28 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_4  |    <0.001 | RAMB36 |        0.01 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              5.14 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_5  |    <0.001 | RAMB36 |        0.01 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.55 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_6  |    <0.001 | RAMB36 |        0.01 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.55 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_7  |    <0.001 | RAMB36 |        0.53 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.03 |           36 |            36 | WRITE_FIRST  |             0.00 |
+| Cascade Group ( 4 BRAMs )         |    <0.001 | RAMB36 |        0.13 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |             18.28 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_8  |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              5.14 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_9  |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.55 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_10 |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.55 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_11 |    <0.001 | RAMB36 |        0.53 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.03 |           36 |            36 | WRITE_FIRST  |             0.00 |
+| Cascade Group ( 4 BRAMs )         |    <0.001 | RAMB36 |        0.12 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |             18.28 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_12 |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              5.14 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_13 |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.55 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_14 |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.55 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_15 |    <0.001 | RAMB36 |        0.48 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.03 |           36 |            36 | WRITE_FIRST  |             0.00 |
+| Cascade Group ( 4 BRAMs )         |    <0.001 | RAMB36 |        0.12 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |             18.28 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_16 |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              5.14 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_17 |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.55 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_18 |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.55 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_19 |    <0.001 | RAMB36 |        0.48 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.03 |           36 |            36 | WRITE_FIRST  |             0.00 |
+| Cascade Group ( 4 BRAMs )         |    <0.001 | RAMB36 |        0.12 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |             18.28 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_20 |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              5.14 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_21 |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.55 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_22 |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.55 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_23 |    <0.001 | RAMB36 |        0.48 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.03 |           36 |            36 | WRITE_FIRST  |             0.00 |
+| Cascade Group ( 4 BRAMs )         |    <0.001 | RAMB36 |        0.12 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |             18.28 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_24 |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              5.14 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_25 |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.55 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_26 |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.55 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/k_resident/mem_reg_bram_27 |    <0.001 | RAMB36 |        0.48 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              4.03 |           36 |            36 | WRITE_FIRST  |             0.00 |
+| Cascade Group ( 4 BRAMs )         |    <0.001 | RAMB36 |        0.01 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              0.42 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/v_resident/mem_reg_bram_0  |    <0.001 | RAMB36 |        0.01 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              0.12 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/v_resident/mem_reg_bram_1  |    <0.001 | RAMB36 |        0.01 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              0.11 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/v_resident/mem_reg_bram_2  |    <0.001 | RAMB36 |        0.01 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              0.11 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/v_resident/mem_reg_bram_3  |    <0.001 | RAMB36 |        0.01 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              0.09 |           36 |            36 | WRITE_FIRST  |             0.00 |
+| Cascade Group ( 4 BRAMs )         |    <0.001 | RAMB36 |        0.01 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              0.42 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/v_resident/mem_reg_bram_4  |    <0.001 | RAMB36 |        0.01 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              0.12 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/v_resident/mem_reg_bram_5  |    <0.001 | RAMB36 |        0.01 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              0.11 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/v_resident/mem_reg_bram_6  |    <0.001 | RAMB36 |        0.01 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              0.11 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/v_resident/mem_reg_bram_7  |    <0.001 | RAMB36 |        0.01 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              0.09 |           36 |            36 | WRITE_FIRST  |             0.00 |
+| Cascade Group ( 4 BRAMs )         |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              0.42 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/v_resident/mem_reg_bram_8  |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              0.12 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/v_resident/mem_reg_bram_9  |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              0.11 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/v_resident/mem_reg_bram_10 |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              0.11 |           36 |            36 | WRITE_FIRST  |             0.00 |
+|   core/v_resident/mem_reg_bram_11 |    <0.001 | RAMB36 |        0.00 | aclk         |        100.00 |              0.00 |           36 |            36 | READ_FIRST   |           100.00 | aclk         |        100.00 |              0.09 |           36 |            36 | WRITE_FIRST  |             0.00 |
++-----------------------------------+-----------+--------+-------------+--------------+---------------+-------------------+--------------+---------------+--------------+------------------+--------------+---------------+-------------------+--------------+---------------+--------------+------------------+
+
+
+3.3.4 URAM
+----------
+
++--------------------------------+-----------+---------+---------------------+----------------+-------------------------+------------+-------------+-----------------------+------------------------+-------------------+--------------------+--------------+-------------------+--------------------+--------------+
+| Name                           | Power (W) | Mode    | IREG_PRE or REG_CAS | Sleep Rate (%) | Average Inactive Cycles | Clock Name | Clock (MHz) | Input Toggle Rate (%) | Output Toggle Rate (%) | Enable Rate A (%) | Write Enable A (%) | Data Width A | Enable Rate B (%) | Write Enable B (%) | Data Width B |
++--------------------------------+-----------+---------+---------------------+----------------+-------------------------+------------+-------------+-----------------------+------------------------+-------------------+--------------------+--------------+-------------------+--------------------+--------------+
+| core/workspace/mem_reg_uram_1  |     0.002 | URAM288 | Not Used            |           0.00 |                      10 | aclk       |      100.00 |                  1.50 |                   0.27 |              2.67 |               0.00 |           72 |            100.00 |             100.00 |           72 |
+| core/workspace/mem_reg_uram_2  |     0.002 | URAM288 | Not Used            |           0.00 |                      10 | aclk       |      100.00 |                  1.44 |                   0.31 |              2.67 |               0.00 |           72 |            100.00 |             100.00 |           72 |
+| core/workspace/mem_reg_uram_0  |     0.002 | URAM288 | Not Used            |           0.00 |                      10 | aclk       |      100.00 |                  1.24 |                   0.38 |              2.67 |               0.00 |           72 |            100.00 |             100.00 |           72 |
+| core/workspace/mem_reg_uram_3  |     0.002 | URAM288 | Not Used            |           0.00 |                      10 | aclk       |      100.00 |                  1.19 |                   0.20 |              2.67 |               0.00 |           72 |            100.00 |             100.00 |           72 |
+| core/workspace/mem_reg_uram_13 |     0.002 | URAM288 | Not Used            |           0.00 |                      10 | aclk       |      100.00 |                  1.09 |                   0.03 |              2.67 |               0.00 |           72 |            100.00 |             100.00 |           72 |
+| core/workspace/mem_reg_uram_11 |     0.002 | URAM288 | Not Used            |           0.00 |                      10 | aclk       |      100.00 |                  1.08 |                   0.03 |              2.67 |               0.00 |           72 |            100.00 |             100.00 |           72 |
+| core/workspace/mem_reg_uram_7  |     0.002 | URAM288 | Not Used            |           0.00 |                      10 | aclk       |      100.00 |                  1.08 |                   0.03 |              2.67 |               0.00 |           72 |            100.00 |             100.00 |           72 |
+| core/workspace/mem_reg_uram_10 |     0.002 | URAM288 | Not Used            |           0.00 |                      10 | aclk       |      100.00 |                  1.08 |                   0.03 |              2.67 |               0.00 |           72 |            100.00 |             100.00 |           72 |
+| core/workspace/mem_reg_uram_6  |     0.002 | URAM288 | Not Used            |           0.00 |                      10 | aclk       |      100.00 |                  1.08 |                   0.03 |              2.67 |               0.00 |           72 |            100.00 |             100.00 |           72 |
+| core/workspace/mem_reg_uram_9  |     0.002 | URAM288 | Not Used            |           0.00 |                      10 | aclk       |      100.00 |                  1.08 |                   0.03 |              2.67 |               0.00 |           72 |            100.00 |             100.00 |           72 |
++--------------------------------+-----------+---------+---------------------+----------------+-------------------------+------------+-------------+-----------------------+------------------------+-------------------+--------------------+--------------+-------------------+--------------------+--------------+
+
+
+3.3.5 DSPs
+----------
+
++------------------------------------------------------------------------------------------------------------------------------------------+-----------+---------------+------------+------------+------------+-----------------+-------------+
+| Name                                                                                                                                     | Power (W) | Clock A (MHz) | Clock Name | MULT Used? | MREG Used? | Pre-Adder Used? | Signal Rate |
++------------------------------------------------------------------------------------------------------------------------------------------+-----------+---------------+------------+------------+------------+-----------------+-------------+
+| core/predictor/score_unit/product_reg__0                                                                                                 |    <0.001 |        100.00 | aclk       | Yes        | No         | No              |       41.31 |
+| core/predictor/score_unit/product_reg                                                                                                    |    <0.001 |        100.00 | aclk       | Yes        | No         | No              |       48.67 |
+| core/operands/array_core/u_processing_element_array/g_pe_row[31].u_processing_element_row/g_pe_column[31].u_processing_element/u_dsp_mac |    <0.001 |        100.00 | aclk       | Yes        | Yes        | No              |       44.52 |
+| core/operands/array_core/u_processing_element_array/g_pe_row[31].u_processing_element_row/g_pe_column[25].u_processing_element/u_dsp_mac |    <0.001 |        100.00 | aclk       | Yes        | Yes        | No              |       44.52 |
+| core/operands/array_core/u_processing_element_array/g_pe_row[31].u_processing_element_row/g_pe_column[26].u_processing_element/u_dsp_mac |    <0.001 |        100.00 | aclk       | Yes        | Yes        | No              |       44.52 |
+| core/operands/array_core/u_processing_element_array/g_pe_row[31].u_processing_element_row/g_pe_column[19].u_processing_element/u_dsp_mac |    <0.001 |        100.00 | aclk       | Yes        | Yes        | No              |       44.52 |
+| core/operands/array_core/u_processing_element_array/g_pe_row[31].u_processing_element_row/g_pe_column[18].u_processing_element/u_dsp_mac |    <0.001 |        100.00 | aclk       | Yes        | Yes        | No              |       44.52 |
+| core/operands/array_core/u_processing_element_array/g_pe_row[31].u_processing_element_row/g_pe_column[23].u_processing_element/u_dsp_mac |    <0.001 |        100.00 | aclk       | Yes        | Yes        | No              |       44.52 |
+| core/operands/array_core/u_processing_element_array/g_pe_row[31].u_processing_element_row/g_pe_column[27].u_processing_element/u_dsp_mac |    <0.001 |        100.00 | aclk       | Yes        | Yes        | No              |       44.52 |
+| core/operands/array_core/u_processing_element_array/g_pe_row[31].u_processing_element_row/g_pe_column[30].u_processing_element/u_dsp_mac |    <0.001 |        100.00 | aclk       | Yes        | Yes        | No              |       44.52 |
++------------------------------------------------------------------------------------------------------------------------------------------+-----------+---------------+------------+------------+------------+-----------------+-------------+
+
+

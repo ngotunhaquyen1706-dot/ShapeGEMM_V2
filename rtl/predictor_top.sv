@@ -1,9 +1,11 @@
 `timescale 1ns/1ps
 // Standalone predictor path: representative storage -> 16-lane dot -> score
 // reconstruction -> policy controller -> KEEP mask storage.
-module predictor_top #(
-    parameter COEFFICIENT_FILE = "ShapeGEMM_V2/coefficients.mem"
-) (
+module predictor_top (
+    input logic coeff_table_valid,
+    input logic coeff_wr_en,
+    input logic [9:0] coeff_wr_addr,
+    input logic [38:0] coeff_wr_data,
     input logic clk, rst, abort_job,
     input logic rep_wr_en, rep_wr_is_key,
     input logic [5:0] rep_wr_addr,
@@ -66,7 +68,7 @@ module predictor_top #(
     end
     assign rep_clear_ready = !ctrl_rst && !busy;
     assign clear_accept = rep_clear_ready && (clear_query_valid || clear_key_valid);
-    assign config_valid = rep_clear_ready && !clear_accept && ids_valid && reps_ready;
+    assign config_valid = coeff_table_valid && rep_clear_ready && !clear_accept && ids_valid && reps_ready;
     assign job_accept = start && config_valid;
     assign rep_wr_ready = rep_clear_ready && !clear_accept && !job_accept;
     assign rep_wr_error = rep_wr_en && rep_wr_ready && !codes_valid;
@@ -97,7 +99,8 @@ module predictor_top #(
             k_scale_hold <= k_scale;
         end
     end
-    coefficient_rom #(.INIT_FILE(COEFFICIENT_FILE)) coefficients (
+    coefficient_ram coefficients (
+        .wr_en(coeff_wr_en), .wr_addr(coeff_wr_addr), .wr_data(coeff_wr_data),
         .clk, .rst(ctrl_rst), .rd_en(job_accept), .profile, .layer, .head,
         .valid(coeff_valid), .lambda_q14, .delta_q12
     );

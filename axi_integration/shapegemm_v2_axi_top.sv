@@ -1,6 +1,5 @@
 `timescale 1ns/1ps
 module shapegemm_v2_axi_top #(
-    parameter COEFFICIENT_FILE = "coefficients.mem",
     parameter integer WORKSPACE_TILES = 64
 ) (
     input  logic aclk, aresetn,
@@ -41,6 +40,13 @@ module shapegemm_v2_axi_top #(
     logic write_fire, idle, config_ready, start_issued;
     logic [31:0] write_mask, command;
 
+    localparam logic [10:0] COEFF_WORDS = 11'd1008;
+    logic coeff_loading, coeff_table_valid, coeff_error;
+    logic [10:0] coeff_word_count;
+    logic coeff_begin, coeff_commit, coeff_commit_ok, coeff_abort;
+    logic coeff_stream_ready, coeff_fire, coeff_bad_beat, coeff_wr_en;
+    logic inference_stream_ready;
+
     typedef enum logic [1:0] {HEADER, PAYLOAD, PENDING} input_state_t;
     input_state_t input_state;
     logic [63:0] input_header;
@@ -61,7 +67,7 @@ module shapegemm_v2_axi_top #(
     logic [6:0] query_blocks;
 
     assign idle = aresetn && cfg_ready && !output_active && input_state == HEADER;
-    assign config_ready = idle && !error_sticky && !done && !(error && !core_error_seen);
+    assign config_ready = idle && coeff_table_valid && !coeff_loading && !error_sticky && !done && !(error && !core_error_seen);
     assign irq = done_sticky || error_sticky;
     assign s_axi_awready = aresetn && !aw_pending && !s_axi_bvalid;
     assign s_axi_wready = aresetn && !w_pending && !s_axi_bvalid;
@@ -78,6 +84,46 @@ module shapegemm_v2_axi_top #(
     assign abort_request = write_fire && awaddr == 0 && command == 8 && busy;
     assign reset_request = write_fire && awaddr == 0 && command == 16;
     assign clear_status = write_fire && awaddr == 0 && command == 32 && idle;
+
+    assign coeff_begin = write_fire && awaddr == 8'h1c && command == 1 &&
+                         idle && !coeff_loading && !soft_reset;
+    assign coeff_commit = write_fire && awaddr == 8'h1c && command == 2 && coeff_loading;
+    assign coeff_abort = write_fire && awaddr == 8'h1c && command == 4 && coeff_loading;
+    assign coeff_stream_ready = aresetn && coeff_loading && !coeff_error &&
+                                !reset_request && !soft_reset && !coeff_abort;
+    assign coeff_fire = s_axis_tvalid && coeff_stream_ready;
+    assign coeff_bad_beat = coeff_fire && (coeff_word_count == COEFF_WORDS ||
+        s_axis_tkeep != 8'hff || s_axis_tdata[63:39] != 0 ||
+        s_axis_tlast != (coeff_word_count == COEFF_WORDS - 1'b1));
+    assign coeff_wr_en = coeff_fire && !coeff_bad_beat;
+    assign coeff_commit_ok = coeff_commit && coeff_word_count == COEFF_WORDS &&
+                             !coeff_error && !coeff_bad_beat;
+
+    always_ff @(posedge aclk) begin
+        if (!aresetn) begin
+            coeff_loading <= 0;
+            coeff_table_valid <= 0;
+            coeff_error <= 0;
+            coeff_word_count <= 0;
+        end else if (coeff_loading && (reset_request || soft_reset || coeff_abort)) begin
+            coeff_loading <= 0;
+            coeff_table_valid <= 0;
+            coeff_error <= 1;
+        end else if (coeff_begin) begin
+            coeff_loading <= 1;
+            coeff_table_valid <= 0;
+            coeff_error <= 0;
+            coeff_word_count <= 0;
+        end else if (coeff_commit) begin
+            coeff_loading <= 0;
+            coeff_table_valid <= coeff_commit_ok;
+            coeff_error <= !coeff_commit_ok;
+        end else if (coeff_bad_beat) begin
+            coeff_error <= 1;
+        end else if (coeff_wr_en) begin
+            coeff_word_count <= coeff_word_count + 1'b1;
+        end
+    end
 
     always_ff @(posedge aclk) begin
         if (!aresetn) begin
@@ -116,6 +162,8 @@ module shapegemm_v2_axi_top #(
                     8'h0c: if (idle)
                         config_model <= (config_model & ~write_mask) | command;
                     else s_axi_bresp <= 2'b10;
+                    8'h1c: if (!(command == 0 || coeff_begin || coeff_commit_ok || coeff_abort))
+                        s_axi_bresp <= 2'b10;
                     default: s_axi_bresp <= 2'b10;
                 endcase
             end
@@ -131,7 +179,9 @@ module shapegemm_v2_axi_top #(
                     8'h0c: s_axi_rdata <= config_model;
                     8'h10: s_axi_rdata <= {16'b0, status_job};
                     8'h14: s_axi_rdata <= cycle_count;
-                    8'h18: s_axi_rdata <= 32'h0002_0000;
+                    8'h18: s_axi_rdata <= 32'h0002_0001;
+                    8'h20: s_axi_rdata <= {13'b0, coeff_word_count, 5'b0,
+                        coeff_error, coeff_table_valid, coeff_loading};
                     default: begin
                         s_axi_rdata <= 0;
                         s_axi_rresp <= 2'b10;
@@ -190,9 +240,10 @@ module shapegemm_v2_axi_top #(
 
     assign input_kind = input_header[2:0];
     assign input_final = input_index == ((input_kind == 0) ? 2'd1 : 2'd3);
-    assign s_axis_tready = aresetn && busy && !error && !error_sticky &&
+    assign inference_stream_ready = aresetn && !coeff_loading && busy && !error && !error_sticky &&
                           input_state != PENDING;
-    assign input_fire = s_axis_tvalid && s_axis_tready;
+    assign s_axis_tready = coeff_loading ? coeff_stream_ready : inference_stream_ready;
+    assign input_fire = s_axis_tvalid && inference_stream_ready;
     assign framing_error = input_fire && (s_axis_tkeep != 8'hff ||
         (input_state == HEADER && s_axis_tdata[2:0] > 4) ||
         (s_axis_tlast && (input_state != PAYLOAD || !input_final)));
@@ -266,7 +317,9 @@ module shapegemm_v2_axi_top #(
         end
     end
 
-    shapegemm_v2_top #(.COEFFICIENT_FILE(COEFFICIENT_FILE), .WORKSPACE_TILES(WORKSPACE_TILES)) core (
+    shapegemm_v2_top #(.WORKSPACE_TILES(WORKSPACE_TILES)) core (
+        .coeff_table_valid, .coeff_wr_en, .coeff_wr_addr(coeff_word_count[9:0]),
+        .coeff_wr_data(s_axis_tdata[38:0]),
         .clk(aclk), .rst(!aresetn || soft_reset),
         .cfg_valid(configure), .cfg_ready, .cfg_job(config_job[15:0]),
         .cfg_context(config_job[27:16]), .cfg_kv_epoch(config_model[15:0]),

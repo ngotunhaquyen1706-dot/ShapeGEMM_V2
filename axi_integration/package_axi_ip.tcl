@@ -1,58 +1,24 @@
-# Run in Vivado batch with -tclargs <calibrated.mem> ?<IP destination>?
 set here [file dirname [file normalize [info script]]]
 set root [file normalize [file join $here ../..]]
-if {$argc < 1 || $argc > 2} { error "Usage: package_axi_ip.tcl calibrated.mem ?IP destination?" }
-set coefficient [file normalize [lindex $argv 0]]
-set dest D:/GEMM/IP_Repository/ShapeGEMM_V2_AXI
-if {$argc == 2} { set dest [file normalize [lindex $argv 1]] }
-
-proc read_coefficients {path} {
-    set f [open $path r]
-    set contents [read $f]
-    close $f
-    regsub -all {//[^\n]*} $contents {} contents
-    set words {}
-    foreach token [regexp -all -inline {\S+} $contents] {
-        if {![regexp {^[0-9A-Fa-f]{1,10}$} $token] || [scan $token %llx word] != 1 ||
-            $word > 0x7fffffffff} { error "Expected a 39-bit hexadecimal word in $path: $token" }
-        lappend words [format %010llx $word]
-    }
-    if {[llength $words] != 1008} { error "Expected 1008 coefficient words in $path" }
-    return $words
-}
-set fixture $root/ShapeGEMM_V2/sim/coefficients_test.mem
-set validation_only [expr {[lindex $argv 0] eq "--check-fixture"}]
-if {$validation_only} {
-    if {$argc != 1} { error "Fixture validation takes no destination." }
-    set coefficient $fixture
-    set dest $here/build/package-validation-[clock seconds]-[pid]/ip
-}
-set words [read_coefficients $coefficient]
-if {!$validation_only && $words eq [read_coefficients $fixture]} {
-    error "The simulation fixture cannot be used for deployment."
-}
+if {$argc > 1} { error "Usage: package_axi_ip.tcl ?IP destination?" }
+set dest $root/ShapeGEMM_V2/ip_repo/ShapeGEMM_V2_AXI_v2_1
+if {$argc == 1} { set dest [file normalize [lindex $argv 0]] }
 if {[file exists $dest]} { error "Destination already exists: $dest" }
-set work $here/build/package-[clock seconds]-[pid]
+set work $here/build/package-runtime-[clock seconds]-[pid]
 file mkdir $work
-set mem $work/coefficients.mem
-set f [open $mem w]
-puts $f [join $words \n]
-close $f
 
 cd $root
 source ShapeGEMM_V2/synthesis/shapegemm_sources.tcl
 create_project pack $work/project -part xck26-sfvc784-2LV-c
-add_files -norecurse [concat $shapegemm_sources [list $here/shapegemm_v2_axi_top.sv $mem]]
-set_property file_type {Memory Initialization Files} [get_files $mem]
+add_files -norecurse [concat $shapegemm_sources [list $here/shapegemm_v2_axi_top.sv]]
 set_property top shapegemm_v2_axi_top [current_fileset]
 update_compile_order -fileset sources_1
-set vendor [expr {$validation_only ? "fixture.invalid" : "user.org"}]
-ipx::package_project -root_dir $dest -vendor $vendor -library accelerator \
+ipx::package_project -root_dir $dest -vendor user.org -library accelerator \
     -taxonomy /UserIP -import_files
 set core [ipx::current_core]
 set_property name ShapeGEMM_V2_AXI $core
 set_property display_name ShapeGEMM_V2_AXI $core
-set_property version 2.0 $core
+set_property version 2.1 $core
 
 proc map_bus {core name prefix family mode signals} {
     set bus [ipx::get_bus_interfaces $name -of_objects $core]

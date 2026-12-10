@@ -15,7 +15,24 @@ module tb_predictor_golden;
     logic busy, done, config_valid, mask_rd_keep, mask_row_ready, rep_wr_ready;
     logic [63:0] mask_rd_row;
     logic clear_query_valid=0, clear_key_valid=0, rep_clear_ready;
-    predictor_top #(.COEFFICIENT_FILE("ShapeGEMM_V2/sim/coefficients_test.mem")) dut (.*);
+    logic coeff_table_valid = 0, coeff_wr_en = 0;
+    logic [9:0] coeff_wr_addr;
+    logic [38:0] coeff_wr_data;
+    logic [38:0] coeff_fixture [0:1007];
+
+    task automatic load_coefficients;
+        $readmemh("ShapeGEMM_V2/sim/coefficients_test.mem", coeff_fixture);
+        for (int word_index = 0; word_index < 1008; word_index++) begin
+            coeff_wr_en = 1;
+            coeff_wr_addr = 10'(word_index);
+            coeff_wr_data = coeff_fixture[word_index];
+            @(negedge clk);
+        end
+        coeff_wr_en = 0;
+        coeff_table_valid = 1;
+    endtask
+
+    predictor_top dut (.*);
 
     logic [511:0] vector_codes;
     logic [19:0] q_scales [0:63], k_scales [0:63];
@@ -69,6 +86,7 @@ module tb_predictor_golden;
         if (!fd || $fscanf(fd,"%d",jobs)!=1) $fatal(1,"missing golden vectors");
         repeat(2) @(negedge clk);
         rst=0;
+        load_coefficients();
         for (int job=0; job<jobs; job++) begin
             if ($fscanf(fd,"%d %d %d %d %d",tokens,profile,layer,head,reuse_key)!=5)
                 $fatal(1,"missing job header");

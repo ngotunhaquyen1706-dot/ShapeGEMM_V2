@@ -4,7 +4,7 @@ from representative_buffer_golden import Representative, RepresentativeBufferGol
 from dot_product_golden import dot_product
 from score_reconstruction_golden import reconstruct_score
 from d4_golden import classify
-from coefficient_rom_golden import address, decode
+from coefficient_ram_golden import WORDS, address, decode, dma_payload
 from threshold_golden import threshold_num, keep
 from keep_mask_golden import KeepMask
 from predictor_controller_golden import predict
@@ -44,8 +44,22 @@ def main():
     k = [Representative((0,)*64 if i == 1 else (127,)*64, 65536) for i in range(4)]
     result = run(q, k, 1, -500)
     assert result[3][0] and not result[3][1] and result[3][2] and result[3][3]
-    print("PASS: Python golden models for all 10 Phase 1 modules")
+    # DMA beat format and profile boundaries.
+    assert [address(i, 0, 0) for i in range(3)] == [0, 336, 672]
+    assert address(2, 23, 13) == WORDS - 1
+    payload = dma_payload([0] * (WORDS - 1) + [0x7fffffffff])
+    assert len(payload) == 8064 and payload[-8:] == bytes.fromhex("ffffffff7f000000")
+    for invalid_words in ([0] * (WORDS - 1), [0] * WORDS + [0], [1 << 39] * WORDS):
+        try:
+            dma_payload(invalid_words)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("malformed coefficient table accepted")
+
+    print("PASS: Python golden models and coefficient DMA layout")
 
 
 if __name__ == "__main__":
     main()
+

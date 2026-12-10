@@ -4,6 +4,7 @@ Dùng một AXI DMA ở Direct Register Mode, có MM2S và S2MM, tắt Micro DMA
 
 | Bộ đệm DMA | Dung lượng yêu cầu |
 |---|---:|
+| Lambda/Delta MM2S | 8.064 byte, nạp một lần khi khởi tạo model hoặc khi thay bảng |
 | KEEP + QK S2MM | `16 * B + 136 * 32 * B * (B+1)/2` byte với `B = ceil(tokens/32)`, tối đa 9.053.184 byte |
 | AV S2MM | `272 * tokens` byte, tối đa 557.056 byte |
 | A8 MM2S | `40 * 32 * tổng KEEP count` byte, tối đa 2.662.400 byte nếu gộp cả pha |
@@ -13,5 +14,49 @@ S2MM được cấp dung lượng đủ cho cả frame. DMA chốt số byte th�
 
 Trong preload, gửi representatives, bốn block Q đầu, và K/V đầy đủ khi cần. Gửi Q còn lại sau START, đồng thời với S2MM, để Q stall không chặn việc nạp dữ liệu bắt buộc. Sau QK, nạp A8 khi S2MM của AV đã chạy. CPU chờ cả MM2S và S2MM theo pha trước khi tái sử dụng bộ nhớ.
 
-Nếu IRQ báo lỗi hoặc DMA timeout, ngừng phát transfer mới và loại bỏ partial frame. Phát ABORT nếu core còn busy. Cách phục hồi xác định trên board là reset DMA cùng wrapper bằng đường reset tích hợp rồi nạp lại descriptor và K/V. Nếu S2MM vẫn nhận, có thể drain nốt record đã chốt trước khi reset DMA. ABORT và SOFT_RESET có thể kết thúc trước TLAST, vì vậy S2MM của frame bị hủy có thể cần reset để thoát. Hoàn tất phục hồi trước CONFIG tiếp theo.
+Nếu IRQ báo lỗi hoặc DMA timeout, ngừng phát transfer mới và loại bỏ partial frame. Phát ABORT nếu core còn busy. Cách phục hồi xác định trên board là reset DMA cùng wrapper bằng đường reset tích hợp, nạp lại bảng hệ số, sau đó nạp descriptor và K/V. Nếu S2MM vẫn nhận, có thể drain nốt record đã chốt trước khi reset DMA. ABORT và SOFT_RESET có thể kết thúc trước TLAST, vì vậy S2MM của frame bị hủy có thể cần reset để thoát. Hoàn tất phục hồi trước CONFIG tiếp theo.
+
+## Ví dụ nạp bảng từ CPU
+
+Dùng DMA MM2S hiện có với một transfer. Driver giữ quyền sử dụng độc quyền MM2S và accelerator trong suốt phiên. Các helper dưới đây đại diện cho MMIO có thứ tự và DMA API của hệ điều hành hoặc SDK.
+
+```c
+// Accelerator idle, cả hai kênh DMA đã kết thúc.
+int load_coefficients(const uint64_t words[1008], struct dma_buffer *buf)
+{
+    for (unsigned i = 0; i < 1008; ++i) {
+        if (words[i] >> 39)
+            return BAD_TABLE;
+        buf->cpu_words[i] = cpu_to_le64(words[i]);
+    }
+
+    dma_sync_for_device(buf, 8064, DMA_TO_DEVICE);
+    write32(COEFF_CTRL, COEFF_BEGIN);
+    if (read32(COEFF_STATUS) != COEFF_LOADING)
+        return BEGIN_FAILED;
+
+    // Helper chỉ trả true khi MM2S hoàn tất, trả false khi lỗi hoặc timeout.
+    if (!mm2s_start(buf->dma_address, 8064) ||
+        !wait_mm2s_success_polling_coeff_status()) {
+        mm2s_stop_or_reset_and_wait_idle();
+        write32(COEFF_CTRL, COEFF_ABORT);
+        return TRANSFER_FAILED;
+    }
+
+    uint32_t status = read32(COEFF_STATUS);
+    if (status != ((1008u << 8) | COEFF_LOADING)) {
+        write32(COEFF_CTRL, COEFF_ABORT);
+        return BAD_FRAME;
+    }
+    write32(COEFF_CTRL, COEFF_COMMIT);
+    status = read32(COEFF_STATUS);
+    return status == ((1008u << 8) | COEFF_TABLE_VALID) ? OK : COMMIT_FAILED;
+}
+
+// Sau OK và CONFIG_READY, ghi JOB, MODEL, rồi COMMAND.CONFIG.
+// Gửi representative và operand, đợi START_READY, rồi COMMAND.START.
+// Các job tiếp theo dùng lại bảng đã COMMIT.
+```
+
+Theo dõi COEFF_STATUS.ERROR trong khi đợi DMA, vì loader hạ TREADY khi lỗi. Khi hủy, dừng hoặc reset DMA trước BEGIN tiếp theo để beat cũ không đi vào bảng mới. Nếu phục hồi bằng reset phần cứng chung của DMA và wrapper, nạp lại bảng trước CONFIG.
 
