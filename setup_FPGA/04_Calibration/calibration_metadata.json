@@ -1,0 +1,29 @@
+{
+  "status": "verified_frozen_transfer",
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "model_revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "profile_slots": {
+    "conservative": 0,
+    "balanced": 1,
+    "aggressive": 2
+  },
+  "entries": 1008,
+  "bytes": 8064,
+  "profile_sources_sha256": {
+    "E2-conservative.json": "e16f8b00eff2e74b0a8dc11d64c9a32b9783d18e00c1fc1867250eeeb2df452c",
+    "E3-regularized-balanced.json": "7c583680a7a10917da882b0161a02bbf750ee3194e4f1d4ff7b1c2e317aef41e",
+    "E4-aggressive.json": "4e59a7673cfe1785796f748dd617a8675e8fa60496ea1895b2ecd0d778c0de43"
+  },
+  "balancing_sha256": "8cfa17ce56b8be48bf443a7266b52bc03272eb6971fb9175113ab1789358afb7",
+  "balancing_source": "Q01-model.factors[\"0\"]",
+  "protocol_sha256": "c4d86b15c0158d8ed6e6709f94d93de314ca04dd4647ad3ad63bd2fb5b96abe8",
+  "independent_v21_quality_validation": "pending_sealed_payload",
+  "hardware_validation": "not_run",
+  "artifacts_sha256": {
+    "coefficients.csv": "689981036b7c83f2f2be4512aa68312a2d15df64f512d10a5f606faf058abede",
+    "coefficients.bin": "fe2f71b55d180fc0f3bcfd63c2784908a942aa6d252147182d359f3527717a62",
+    "coefficients.mem": "dfa8e9188f549bd44abc91b7f80b3bf486c136f284b76db32293d71512ea2737",
+    "llama_calibration.txt": "0c93f1cbb28bc780509f56b4e2618bc42247d6138aea24fee9867c70db3ff653",
+    "calibration.txt": "0c93f1cbb28bc780509f56b4e2618bc42247d6138aea24fee9867c70db3ff653"
+  }
+}

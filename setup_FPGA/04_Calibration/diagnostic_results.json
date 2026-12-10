@@ -1,0 +1,39 @@
+{
+  "scope": "Existing mandatory-only diagnostic fixture, 512 generated prefix IDs, no held-out research cohort",
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "native_nll_sum": 28.576650674952166,
+  "cpu_sparse_nll_sum": 24.566446421050877,
+  "wire_mock_nll_sum": 24.566446421050877,
+  "target_tokens": 2,
+  "greedy_tokens_all_modes": [
+    1011,
+    1012
+  ],
+  "mean_head_relative_l2": 0.5602594060113264,
+  "max_head_relative_l2": 0.9907598651199179,
+  "attention_heads": 336,
+  "predictor_fixed_point_vectors_matched": 10015,
+  "predictor_directed_keep_rows_matched": 190,
+  "fixture_encoder_bytes_matched": 8064,
+  "sample_heads": [
+    {
+      "layer": 0,
+      "head": 0,
+      "causal_blocks": 136,
+      "dropped_blocks": 91,
+      "golden_cpp_agreed_blocks": 136,
+      "mean_mass_loss": 0.0215882390954224,
+      "relative_l2_vs_native_attention": 0.1543690942065903
+    },
+    {
+      "layer": 23,
+      "head": 13,
+      "causal_blocks": 136,
+      "dropped_blocks": 91,
+      "golden_cpp_agreed_blocks": 136,
+      "mean_mass_loss": 0.400746353193431,
+      "relative_l2_vs_native_attention": 0.6596140809934451
+    }
+  ],
+  "hardware_validation": "not run"
+}

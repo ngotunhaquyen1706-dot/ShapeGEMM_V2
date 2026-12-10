@@ -1,0 +1,14 @@
+{
+  "run_id": null,
+  "status": "blocked",
+  "gates": {"environment_and_hook": "pending", "smoke_correctness": "pending", "seal": "pending"},
+  "profile_slot": 2,
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runner_sha256": null,
+  "coefficients_sha256": "fe2f71b55d180fc0f3bcfd63c2784908a942aa6d252147182d359f3527717a62",
+  "generation_sha256": "22cf6a9111135de28ab167c494977fbd70e7183c800de3a90e12e28586a7af32",
+  "payload_sha256": null,
+  "threads": null,
+  "board_and_build_provenance": null,
+  "timing_and_power_configuration": null
+}

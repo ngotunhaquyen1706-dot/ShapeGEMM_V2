@@ -1,0 +1,8 @@
+{
+  "eos_token_ids": [151645],
+  "generation_caps": {"pg19": 0, "qasper": 128, "gov_report": 512, "ruler": 32},
+  "do_sample": false,
+  "tokenizer_decode_skip_special_tokens": true,
+  "transformers": "4.57.6",
+  "resolution": "Local sealed E3 model snapshot: no generation_config.json; AutoConfig.from_pretrained with the pinned GGUF (metadata only) followed by GenerationConfig.from_model_config, matching the E3 Transformers loader fallback."
+}

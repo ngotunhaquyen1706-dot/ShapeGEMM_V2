@@ -1,10 +1,18 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BIN="$ROOT/runtime/kv260_software_v2_1_fixed/bin"
-MODEL="$ROOT/03_Model/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf"
-IDS="${1:?Usage: 06_run_h0.sh ids.txt}"
-test -f "$MODEL"
-test -f "$IDS"
-mkdir -p "$ROOT/07_Results"
-"$BIN/shapegemm-e4" H0 "$MODEL" "$IDS" 4 prefill 0 /dev/null 3 2>&1 | tee "$ROOT/07_Results/H0_$(date +%Y%m%d_%H%M%S).log"
+source "$ROOT/05_Scripts/runner_env.sh"
+test "$(uname -m)" = aarch64
+verify_model
+mode=H0
+if [[ $(basename "$0") == 07_run_h1.sh ]]; then mode=H1; fi
+ids="$(realpath "${1:?Usage: run script ids.txt [threads]}")"
+threads="${2:-4}"
+if [[ "$mode" == H1 ]]; then
+    python3 -B "$ROOT/04_Calibration/restore_frozen.py" "$ROOT/04_Calibration"
+    test -c /dev/shapegemm-poll
+    sudo env LLAMA_SHAPEGEMM_CALIBRATION="$ROOT/04_Calibration/calibration.txt" \
+        LLAMA_SHAPEGEMM_PROFILE=2 "$RUNNER" "$mode" "$MODEL" "$ids" "$threads" prefill 0 /dev/null 1
+else
+    "$RUNNER" "$mode" "$MODEL" "$ids" "$threads" prefill 0 /dev/null 1
+fi

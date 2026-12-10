@@ -2,3 +2,8 @@ runtime/
 .venv/
 __pycache__/
 *.gguf
+/runtime/
+/.venv/
+/07_Results/*
+!/07_Results/README.md
+/03_Model/*.gguf

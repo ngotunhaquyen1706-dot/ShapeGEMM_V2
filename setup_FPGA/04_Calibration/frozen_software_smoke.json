@@ -1,0 +1,66 @@
+{
+  "scope": "diagnostic 512-token input, frozen coefficients, no hardware or sealed quality cohort",
+  "cases": [
+    {
+      "mode": "native",
+      "profile": "balanced",
+      "target_tokens": 1,
+      "nll_sum": 19.14256658184693,
+      "generated_tokens": [
+        1011,
+        1012
+      ],
+      "generated_utf8_hex": "6d73206265656e"
+    },
+    {
+      "mode": "cpu",
+      "profile": "conservative",
+      "target_tokens": 1,
+      "nll_sum": 18.78095127627532,
+      "generated_tokens": [
+        1011,
+        1012
+      ],
+      "generated_utf8_hex": "6d73206265656e"
+    },
+    {
+      "mode": "cpu",
+      "profile": "balanced",
+      "target_tokens": 1,
+      "nll_sum": 18.9325111917338,
+      "generated_tokens": [
+        1011,
+        1012
+      ],
+      "generated_utf8_hex": "6d73206265656e"
+    },
+    {
+      "mode": "cpu",
+      "profile": "aggressive",
+      "target_tokens": 1,
+      "nll_sum": 19.23484170743699,
+      "generated_tokens": [
+        1011,
+        1012
+      ],
+      "generated_utf8_hex": "6d73206265656e"
+    },
+    {
+      "mode": "wire-mock",
+      "profile": "aggressive",
+      "target_tokens": 1,
+      "nll_sum": 19.23484170743699,
+      "generated_tokens": [
+        1011,
+        1012
+      ],
+      "generated_utf8_hex": "6d73206265656e"
+    }
+  ],
+  "fixed_point_predictor": {
+    "input": "native diagnostic Q/K capture, 512 tokens",
+    "coefficient_entries_compared": 1008,
+    "keep_rows_equal": 16128,
+    "causal_decisions_equal": 137088
+  }
+}
