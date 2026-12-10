@@ -1,0 +1,11 @@
+{
+  "archive_sha256": "58b90785f3bc6b57bd1680fef60e466a71058454c4d4895f3b0dcacee4b7126e",
+  "runner_sha256": "7155d43b30821c8eb2fcfc02608e74a1627a50bdffc377670dad073cf0c3ad26",
+  "libllama_sha256": "4f43b2bf0f28ab57ae654fc2d653e016866c4c98e2b51a2da9bae3e34c934670",
+  "architecture": "aarch64",
+  "build_flags_from_archive": "-mcpu=cortex-a53; GGML_NATIVE=OFF",
+  "source_commit": null,
+  "source_provenance": "Exact source revision was not embedded in the shipped archive. The bytes are pinned to the audited GitHub deployment artifact.",
+  "device_path_under_test": "/dev/shapegemm-poll",
+  "device_override": "Not supported by this handoff. Smoke validates the actual device through strace."
+}

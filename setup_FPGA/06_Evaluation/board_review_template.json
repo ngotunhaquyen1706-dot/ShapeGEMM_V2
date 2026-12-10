@@ -1,0 +1,15 @@
+{
+  "snapshot_sha256": "",
+  "reviewer": "",
+  "observations": {
+    "bsp_and_legacy_owners": {"attachment": "", "sha256": "", "observation": ""},
+    "dma_translation_and_cma": {
+      "attachment": "", "sha256": "", "observation": "",
+      "dma_address_ceiling": "", "coherent_buffer_bytes_each": null, "hp_port": ""
+    },
+    "live_clock_and_reset": {
+      "attachment": "", "sha256": "", "observation": "",
+      "actual_hz": null, "reset_deasserted": null, "clock_or_probe_name": ""
+    }
+  }
+}

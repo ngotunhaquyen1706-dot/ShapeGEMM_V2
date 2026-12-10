@@ -1,68 +1,105 @@
 # Hướng dẫn chạy KV260
 
-## Chuẩn bị và kiểm tra trên WSL
+## 1. Khởi động và chuẩn bị runtime
 
-Đặt bản GGUF đúng revision 9217f5db79a29953eb74d5343926648285ec7e67 trong 03_Model hoặc đặt biến SHAPEGEMM_MODEL. SHA-256 phải là 74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db. GGUF để ngoài Git.
+Khởi động SD Ubuntu hỗ trợ BSP Kria. Có console độc lập với SSH để đọc lỗi và phục hồi. FPGA cần kernel 5.15.0-1027-xilinx-zynqmp và headers stock cùng phiên bản. Gói module hiện unsigned. Nếu kernel bắt buộc chữ ký, dừng và nhận module đã ký theo policy. Không thay boot image, kernel hoặc policy để vượt lỗi.
+
+Từ thư mục setup_FPGA của bản release đã cập nhật:
 
 ```bash
-cd ~/ShapeGEMM_V2_upload/setup_FPGA
-sha256sum -c SHA256SUMS.txt
-python3 -B 04_Calibration/restore_frozen.py 04_Calibration
-python3 -B 05_Scripts/e4_workflow.py plan > /tmp/e4_plan.csv
+sha256sum -c SHA256SUMS.txt --quiet
+(cd 04_Calibration && sha256sum -c SHA256SUMS.txt --quiet)
+for f in 05_Scripts/*.sh; do bash -n "$f" || exit 1; done
+uname -a
 ```
 
-Cung cấp ba payload nội bộ nguyên byte tại 06_Evaluation/research_e4/local-only. Nếu có fixtures.json gốc thuộc seal, xuất bằng lệnh sau. Nếu bên nghiên cứu đã giao ba payload thì kiểm trực tiếp. Giữ payload và raw outputs ngoài Git.
+**PASS:** tất cả các kiểm tra trên thành công. Nếu mismatch, lấy lại file nguyên byte từ release. Đặt GGUF tại 03_Model/qwen2.5-0.5b-instruct-q4_k_m.gguf, hoặc chọn biến SHAPEGEMM_MODEL khi setup và tham số --model khi chạy. SHA-256 bắt buộc là 74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db.
 
 ```bash
-python3 -B 06_Evaluation/research_e4/fixture_tools.py --source /path/to/sealed/fixtures.json
-python3 -B 05_Scripts/e4_workflow.py preflight --model /path/to/model.gguf
-```
-
-## Khởi động và bring-up trên KV260
-
-Chuyển setup_FPGA lên KV260 qua kênh nội bộ. Đăng nhập board, chạy lệnh từ thư mục setup_FPGA. Image phải tương thích module aarch64 và kernel 5.15.0-1027-xilinx-zynqmp. BSP phải cung cấp FPGA manager, configfs DT overlay, symbol fpga_full và DMA mapping như MODULE_DEPLOY.md. Hai MMIO windows cần rảnh trước khi load. Chuẩn bị python3, tar, libc/loader phù hợp, libstdc++6, libgomp1, kmod, device-tree-compiler và công cụ BSP. Python 3.10 chạy verifier qua wrapper verify_research_e4.py.
-
-```bash
-bash 05_Scripts/01_check_system.sh
+sha256sum 03_Model/qwen2.5-0.5b-instruct-q4_k_m.gguf
 bash 05_Scripts/02_setup_environment.sh
-bash 05_Scripts/03_load_fpga.sh
-bash 05_Scripts/04_load_driver.sh
-bash 05_Scripts/05_smoke_test.sh
-bash 05_Scripts/06_run_h0.sh /path/to/smoke_512.tokens
-bash 05_Scripts/07_run_h1.sh /path/to/smoke_512.tokens
 ```
 
-Lặp hai lệnh smoke inference ở 1.024 và 2.048 token. IDs smoke là ca ngoài cohort, một số nguyên mỗi dòng. Lưu stdout/stderr và kiểm đầy đủ phạm vi offload trước khi ghi trạng thái. Bước VERSION và COEFF_COMMIT chỉ xác minh đường nạp bảng. Runner H1 sẽ tự đọc text, mã hóa và nạp lại theo session. Gate 1 yêu cầu thêm đối chiếu integer và directed cases theo đặc tả.
-
-## Thực nghiệm và kết quả
-
-Sau khi đạt gate 0–2, dùng đúng index đã khóa. Plan tạo 36 diagnostics H1, 24 warm-up riêng, 120 timing và 186 quality. Với timing, mỗi fixture có 5 repeat/mode và thứ tự mode đảo ở repeat chẵn. Giữ hai context/model đã load trong benchmark, reset cache mỗi lượt. Runner hiện tại chưa hỗ trợ điều phối này, chưa xuất attention breakdown hoặc timestamp đồng bộ prefill. Script 08 chặn chạy timing chính thức cho tới khi bổ sung instrumentation. Diagnostics cũng chờ trace hardware cho đủ 12.096 head records, có P5, threshold, KEEP, QK và AV theo cùng activation H1.
-
-Khi có build và manifest đã seal, lệnh quality ghi checkpoint riêng mỗi fixture/mode. Chạy lại với cùng đường dẫn và hash để tiếp tục. Dùng user có quyền mở polling node, hoặc sudo với đường dẫn tuyệt đối. Không thay manifest hay trộn checkpoint giữa hai build.
+**PASS:** cài dependency từ apt, tạo .venv, kiểm import, calibration, checksum nội bộ archive, AArch64 ELF và thư viện. Mức dự phòng chẩn đoán là 2 GiB RAM khả dụng và 512 MiB đĩa trống. Runner cần glibc 2.34, GLIBCXX_3.4.30 và libgomp. Nếu setup lỗi, xem stderr và runtime/.extract.*/ldd.log nếu đã có. Giữ nguyên archive. Kiểm ABI FPGA riêng:
 
 ```bash
-python3 -B 05_Scripts/e4_workflow.py quality --runner runtime/kv260_software_v2_1_fixed/bin/shapegemm-e4   --model /path/to/model.gguf --manifest /path/to/e4_run_manifest.json   --evaluators /path/to/evaluators --output 07_Results/run-id
-python3 -B 05_Scripts/score_e4_quality.py --research /path/to/SPRARE_GEMM   --evaluators /path/to/evaluators --payload 06_Evaluation/research_e4/local-only   --raw 07_Results/run-id --output 07_Results/run-id/scored
-python3 -B 05_Scripts/e4_workflow.py report --output 07_Results/run-id
+bash 05_Scripts/02_setup_environment.sh --fpga
 ```
 
-Scorer chạy offline với evaluator checkouts tại longbench và ruler được pin trong research_e4/provenance và dependency versions theo research_e4/requirements-host.txt. Ghi provenance, cấu hình và log theo E4_PROTOCOL.md. Đồng bộ power samples với mốc prefill start/end của chính 120 lượt, cùng rail/scope trên H0/H1, tính gross joule trong interval và chia số token thật. Khi chưa có timestamp hoặc telemetry đủ tin cậy, ghi NA và lý do theo §9.
+Nếu thiếu stock headers đúng ABI hoặc apt không có package cũ, lấy headers từ nguồn Ubuntu/BSP đúng bản, rồi thử lại. Khi kernel hoặc CRC sai, dừng.
 
-Khi hoàn tất hoặc dừng, đóng runner và mọi descriptor polling, sau đó chạy `bash 05_Scripts/09_unload.sh`. Nếu rmmod báo busy/quarantine, giữ PL/overlay và xử lý theo MODULE_DEPLOY.md.
-
-## Chuẩn bị commit và push riêng setup_FPGA
-
-Từ ~/ShapeGEMM_V2_upload, kiểm tra nhánh remote và staged changes. Giữ file checksum, source, calibration, firmware đã xác minh và tài liệu. Không đưa model, local-only payload, runtime hoặc raw results lên Git.
+## 2. H0 CPU Dense
 
 ```bash
-git status --short
-git diff --cached --name-only
-git add -- setup_FPGA
-git diff --cached --name-only -- setup_FPGA
-git commit -m "Update ShapeGEMM KV260 E4 handoff" -- setup_FPGA
-git push origin HEAD
+bash 05_Scripts/06_run_h0.sh --context 512 --threads 4
+bash 05_Scripts/06_run_h0.sh --context 512 --threads 4 --task nll
+bash 05_Scripts/06_run_h0.sh --context 512 --threads 4 --task greedy --generate 8
 ```
 
-Lệnh push gửi các commit của nhánh. Nếu nhánh có commit khác chưa push, dùng nhánh sạch dựa trên nhánh remote trước khi tạo commit setup_FPGA.
+**PASS:** mỗi lượt có thư mục H0-* mới trong 07_Results, chứa runner.jsonl, stderr, syscall traces và summary.json. Wrapper yêu cầu full-prefix Q đủ 24 lớp và không có polling-device activity. Các token IDs, next-token target và EOS có trong DIAGNOSTIC_ONLY/manifest.json. Nếu không có summary, đọc stderr và exit code. H0 chạy trước hoặc độc lập với PL.
 
-`05_Scripts/prefill_energy.py` tích phân offline khi có hai CSV đồng bộ clock. CSV samples cần `timestamp_ns,power_W,scope,clock_id`. CSV intervals giữ run/fixture/mode/repeat cùng `prefill_start_ns,prefill_end_ns,actual_n,scope,clock_id`. Dùng `--max-gap-ns` đã khóa theo thiết bị; thiếu mẫu kẹp đủ interval thì ra NA. Runner hiện tại chưa phát hai mốc thời gian cùng clock meter.
+## 3. Preflight trước PL
+
+```bash
+mkdir -p 07_Results/board-review
+sudo bash 05_Scripts/01_check_system.sh before-pl > 07_Results/board-review/before-pl.snapshot.json
+sudo dtc -I fs -O dts /sys/firmware/devicetree/base > 07_Results/board-review/before-pl.dts
+sudo cat /proc/iomem > 07_Results/board-review/before-pl.iomem
+cp 06_Evaluation/board_review_template.json 07_Results/board-review/before-pl.review.json
+```
+
+**PASS kiểm phần mềm:** snapshot JSON có đúng board, Ubuntu/kernel, CRC, policy, FPGA manager/configfs, DT 2/2, fpga_full, CMA và hash. Hai MMIO windows không bị claim. Nếu snapshot thiếu, dừng. Người phụ trách board điền review bằng các bằng chứng sau:
+
+- Mục bsp_and_legacy_owners cần chứng cứ SD/BSP và live DT, app PL cũ đã dừng, các node DMA/GEMM cũ không hoạt động và không còn claim. Gom ảnh/chữ từ console và lệnh BSP vào attachment có nguồn.
+- Mục dma_translation_and_cma cần chứng cứ BSP hiện chạy về HP0, dma-ranges, low DDR và CMA. Các thông số mong đợi là dma_address_ceiling 0x7fffffff, coherent_buffer_bytes_each 9437184 và hp_port HP0. CmaFree đạt ngưỡng vẫn cần xác nhận allocation qua probe.
+- Chép snapshot_sha256 từ snapshot JSON. Ghi reviewer, đường tương đối đến attachment, SHA-256 của attachment và nhận xét kỹ thuật. before-pl chưa cần live_clock_and_reset. Thiếu bằng chứng thì dừng ở bước này.
+
+```bash
+sudo bash 05_Scripts/03_load_fpga.sh 07_Results/board-review/before-pl.review.json
+```
+
+**PASS:** báo load-pl và pl-ready. Nếu apply lỗi hoặc SSH ngắt sau applying-pl, giữ PL, xem console và controlled reboot theo BSP. Tránh thử lại thay PL trên cùng boot khi trạng thái đã chuyển tiếp.
+
+## 4. Clock/reset và bind module
+
+```bash
+sudo bash 05_Scripts/01_check_system.sh after-pl > 07_Results/board-review/after-pl.snapshot.json
+cp 06_Evaluation/board_review_template.json 07_Results/board-review/after-pl.review.json
+```
+
+Tạo review khớp snapshot mới. Bổ sung mục live_clock_and_reset với tên probe/clock, rate đo được 99999001 hoặc 100000000 Hz, observation reset deasserted và attachment SHA-256. Ghi nguồn đọc trạng thái từ BSP hoặc ILA của đúng miền DMA/accelerator. Clock report tĩnh hay FPGA manager operating riêng lẻ chưa đủ. Nếu BSP chưa làm lộ trạng thái cần thiết, dừng và liên hệ người phụ trách board. Không dò MMIO vật lý.
+
+```bash
+sudo bash 05_Scripts/04_load_driver.sh 07_Results/board-review/after-pl.review.json
+sudo bash 05_Scripts/05_smoke_test.sh
+```
+
+**PASS:** báo driver-ready. version.json xác nhận V2.1 polling và coefficient.json xác nhận commit bảng đúng hash. Khi probe không tạo node, VERSION sai, DMA timeout hoặc log báo quarantine, dừng, giữ PL và lưu dmesg/console. Không load lại trong cùng boot. Đây là smoke VERSION/upload, chưa xác nhận integer parity E4.
+
+## 5. H1 và benchmark sơ bộ
+
+```bash
+sudo bash 05_Scripts/07_run_h1.sh --context 512 --threads 4
+sudo bash 05_Scripts/07_run_h1.sh --context 512 --threads 4 --task nll
+sudo bash 05_Scripts/07_run_h1.sh --context 512 --threads 4 --task greedy --generate 8
+```
+
+**PASS:** có summary.json. Wrapper dùng calibration.txt freeze và numeric slot 2. Kiểm Q full-prefix 24 lớp và 672 RX_FINISH thành công trên đúng polling device cho mỗi prefill. Exit 0 nhưng thiếu bằng chứng vẫn bị reject. Native single-token decode được phép ở greedy. Nếu lỗi giữa chừng, giữ PL và log. State khóa lượt H1 tiếp theo trong boot đó. Sau 512, thử 1024 rồi 2048. Dùng cùng threads trên H0/H1.
+
+Với benchmark sơ bộ, chạy cả hai mode task prefill với cùng context và --repeats 3. Dùng đường dẫn thư mục thực đã in trên terminal:
+
+```bash
+sudo python3 -B 05_Scripts/run_diagnostic.py compare 07_Results/H0-THU_MUC_THUC/summary.json 07_Results/H1-THU_MUC_THUC/summary.json 07_Results/diagnostic_prefill_comparison.csv
+```
+
+CSV chứa median latency, throughput và speedup. Đây là DIAGNOSTIC_ONLY_WITH_TRACE vì strace và Q capture thêm overhead. NLL/greedy chỉ kiểm chức năng trên input chẩn đoán.
+
+## 6. Kết thúc hoặc phục hồi
+
+Dừng inference, đóng toàn bộ fd polling và lưu log. Chạy `bash 05_Scripts/09_unload.sh` để nhận trạng thái. Exit 2 là dự kiến: script giữ nguyên module, overlay và PL. Driver có thể quarantine sau khi node/module đã biến mất; dmesg im lặng hoặc rmmod exit 0 chưa đủ bằng chứng DMA halt.
+
+Khi cần kết thúc phiên hoặc có lỗi, giữ PL và dùng controlled reboot theo BSP với console sẵn sàng. Chỉ chạy `sudo systemctl reboot` sau khi người phụ trách board xác nhận có thể reboot an toàn. Khi Linux không phản hồi, dùng đường phục hồi của BSP. Không force unload hoặc reprogram PL trong lúc DMA chưa được xác nhận dừng.
+
+## 7. E4 chính thức
+
+Xem plan bằng `python3 -B 05_Scripts/e4_workflow.py plan`. Chờ sealed payload, instrumentation, timing sign-off và các gate board. Không chuyển input hoặc kết quả DIAGNOSTIC_ONLY sang cohort E4.

@@ -1,0 +1,26 @@
+# Normalize shipped text across Git clients.
+*.sh text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.mem text eol=lf
+*.tokens text eol=lf
+*.h text eol=lf
+*.cpp text eol=lf
+*.ipynb text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Preserve binary and previously pinned bytes, including legacy line endings.
+*.bin binary
+*.dtbo binary
+*.ko binary
+*.gz binary
+*.zip binary
+*.gguf binary
+04_Calibration/** -text
+06_Evaluation/E4_PROTOCOL.md -text
+06_Evaluation/research_e4/** -text
+06_Evaluation/hwh_verified.json -text

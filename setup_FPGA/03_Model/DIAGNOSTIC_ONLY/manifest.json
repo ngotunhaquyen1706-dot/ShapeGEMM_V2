@@ -1,0 +1,31 @@
+{
+  "scope": "DIAGNOSTIC_ONLY",
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "tokenizer": "llama-tokenize reading vocabulary and merges from pinned GGUF",
+  "tokenizer_binary_sha256": "dbac7ecca6d324bf3fc526195f57fbb5292bac1c4e42347218cef4869f2b7320",
+  "command": "llama-tokenize -m MODEL.gguf -f prompt.txt --ids --no-bos --no-parse-special --no-escape --offline",
+  "prompt_sha256": "aaaef0ce549b981fb4d96dba8b6dbecee685e271e9d3f88a37b7be8715b4c379",
+  "eos_token_ids": [
+    151645
+  ],
+  "cases": {
+    "512": {
+      "file": "smoke_512.tokens",
+      "tokens": 512,
+      "sha256": "f5c9d370c9a579ad87615207abb6cb5e2f6a7842d85221d55de22b7c4389eb36",
+      "target_id": 624
+    },
+    "1024": {
+      "file": "smoke_1024.tokens",
+      "tokens": 1024,
+      "sha256": "9e99aeafa3f557a19c9293720bd4a48278824feb569134c28ca6114e2f097f56",
+      "target_id": 3019
+    },
+    "2048": {
+      "file": "smoke_2048.tokens",
+      "tokens": 2048,
+      "sha256": "40baacb3367e762bc348a77ca2bd02328d1099130bd963b2fe04e2038b3ec2e4",
+      "target_id": 279
+    }
+  }
+}
